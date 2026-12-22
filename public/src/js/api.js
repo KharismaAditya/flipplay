@@ -106,7 +106,7 @@
         return data;
     }
 
-    async function logout(redirectTo = './login.html') {
+    async function logout(redirectTo = '/login') {
         const token = getToken();
         try {
             if (token) {

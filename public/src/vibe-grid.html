@@ -3,12 +3,14 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="The Vibe Grid: browse anime, drama, manga and light novels from the FlipPlay API.">
-        <title>The Vibe Grid | FlipPlay</title>
+        <meta name="description" content="Explore FlipPlay's catalog of anime, dramas, manga, and light novels powered by the FlipPlay API. Filter by category, genre aura, or search by title.">
+        <link rel="canonical" href="http://localhost:8000/catalog">
+        <title>Catalog &amp; Vibe Grid — Anime, Drama, Manga &amp; Light Novels | FlipPlay</title>
 
-        <link rel="stylesheet" href="./output.css">
+        <link rel="preload" as="image" href="/icons/hero.webp">
+        <link rel="stylesheet" href="/src/output.css">
         <style>
-            :root { --bg-main: url(../icons/BACKGROUND.png); }
+            :root { --bg-main: url(/icons/background.webp); }
             body {
                 background-image: var(--bg-main);
                 background-size: cover;
@@ -35,8 +37,8 @@
         <!-- HEADER -->
         <header class="bg-header text-white px-6 sticky top-0 z-50 shadow-md">
             <nav class="flex items-center justify-between" aria-label="Main navigation">
-                <a href="./index.html#home">
-                    <img src="../icons/LOGO.png" alt="FlipPlay" class="w-20 h-20 transition-transform duration-300 hover:scale-110" />
+                <a href="/#home">
+                    <img src="/icons/logo.webp" alt="FlipPlay — Back to Home" width="80" height="57" decoding="async" class="w-20 h-auto transition-transform duration-300 hover:scale-110" />
                 </a>
 
                 <button type="button" id="menu-btn" class="md:hidden p-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-200" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">
@@ -46,10 +48,10 @@
                 </button>
 
                 <ul id="menu" class="hidden md:flex absolute md:static top-full left-0 w-full md:w-auto flex-col md:flex-row md:items-center gap-1 md:gap-8 bg-header md:bg-transparent px-6 py-4 md:p-0 shadow-md md:shadow-none">
-                    <li><a href="./index.html#home" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Home</a></li>
-                    <li><a href="./index.html#about" class="block py-2 md:py-0 transition-colors hover:text-blue-200">About</a></li>
-                    <li><a href="#vibe-title" class="block py-2 md:py-0 text-white underline underline-offset-4 font-bold" aria-current="page">Vibe Grid</a></li>
-                    <li><a href="./index.html#features" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Features</a></li>
+                    <li><a href="/#home" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Home</a></li>
+                    <li><a href="/#about" class="block py-2 md:py-0 transition-colors hover:text-blue-200">About</a></li>
+                    <li><a href="/catalog" class="block py-2 md:py-0 text-white underline underline-offset-4 font-bold" aria-current="page">Catalog</a></li>
+                    <li><a href="/#features" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Features</a></li>
                 </ul>
             </nav>
         </header>
@@ -57,7 +59,7 @@
         <main id="main" class="flex-1">
             <!-- HERO -->
             <section class="relative text-center py-16 md:py-24 px-6 overflow-hidden" aria-labelledby="vibe-title">
-                <div class="absolute inset-0 bg-cover bg-center scale-105" style="background-image: url('../icons/HERO.png');" aria-hidden="true"></div>
+                <div class="absolute inset-0 bg-cover bg-center scale-105" style="background-image: url('/icons/hero.webp');" aria-hidden="true"></div>
 
                 <div class="relative z-10">
                     <h1 id="vibe-title" class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white drop-shadow-lg">
@@ -144,18 +146,18 @@
                 <p class="text-2xl font-bold mb-2">FLIPPLAY</p>
                 <p class="text-gray-400 mb-4">Your entertainment, all in one place.</p>
                 <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-400 mb-4" aria-label="Footer navigation">
-                    <a href="./index.html#home" class="hover:text-white hover:underline underline-offset-4">Home</a>
-                    <a href="./index.html#about" class="hover:text-white hover:underline underline-offset-4">About</a>
-                    <a href="./index.html#features" class="hover:text-white hover:underline underline-offset-4">Features</a>
-                    <a href="./index.html#content" class="hover:text-white hover:underline underline-offset-4">Categories</a>
+                    <a href="/#home" class="hover:text-white hover:underline underline-offset-4">Home</a>
+                    <a href="/#about" class="hover:text-white hover:underline underline-offset-4">About</a>
+                    <a href="/#features" class="hover:text-white hover:underline underline-offset-4">Features</a>
+                    <a href="/#content" class="hover:text-white hover:underline underline-offset-4">Categories</a>
                 </nav>
                 <p class="text-gray-500 text-sm">&copy; 2026 FlipPlay. All rights reserved.</p>
             </div>
         </footer>
 
-        <script src="./js/config.js"></script>
-        <script src="./js/api.js"></script>
-        <script src="./js/nav.js"></script>
+        <script src="/src/js/config.js"></script>
+        <script src="/src/js/api.js"></script>
+        <script src="/src/js/nav.js"></script>
         <script>
             const api = window.FlipPlayAPI;
 
@@ -242,7 +244,7 @@
             }
 
             function cardHTML(item) {
-                const imgSrc = item.thumbnail_url || '../icons/LOGO.png';
+                const imgSrc = item.thumbnail_url || '/icons/logo.webp';
                 const inCollection = state.collectionIds.has(item.id);
                 const loggedIn = Boolean(api.getToken() && api.getUser());
                 const desc = item.description ? `<p class="text-sm text-gray-600 px-5 mt-2 clamp-2">${api.esc(item.description)}</p>` : '';
@@ -250,7 +252,7 @@
                     ? `<button type="button" data-collect-id="${item.id}" class="mt-4 mb-2 px-4 py-2 rounded-xl text-sm font-bold text-white transition cursor-pointer ${inCollection ? 'bg-red-600 hover:bg-red-700' : 'bg-card hover:brightness-110'}">
                         ${inCollection ? 'Remove from Collection' : '+ Add to Collection'}
                        </button>`
-                    : `<a href="./login.html" class="inline-block mt-4 mb-2 px-4 py-2 rounded-xl text-sm font-semibold text-card border border-card hover:bg-card hover:text-white transition">
+                    : `<a href="/login" class="inline-block mt-4 mb-2 px-4 py-2 rounded-xl text-sm font-semibold text-card border border-card hover:bg-card hover:text-white transition">
                         Login to Save
                        </a>`;
 
@@ -260,7 +262,8 @@
                         <img src="${api.esc(imgSrc)}"
                              alt="Cover of ${api.esc(item.title)}"
                              loading="lazy"
-                             onerror="this.onerror=null;this.src='../icons/LOGO.png';"
+                             decoding="async"
+                             onerror="this.onerror=null;this.src='/icons/logo.webp';"
                              class="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-110">
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between">

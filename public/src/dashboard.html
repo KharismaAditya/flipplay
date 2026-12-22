@@ -3,11 +3,13 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Your FlipPlay Dashboard: view and manage your saved collection.">
-        <title>Dashboard | FlipPlay</title>
-        <link rel="stylesheet" href="./output.css">
+        <meta name="description" content="Manage your personal FlipPlay Dashboard and saved collection of anime, dramas, manga, and light novels.">
+        <meta name="robots" content="noindex, nofollow">
+        <link rel="canonical" href="http://localhost:8000/dashboard">
+        <title>My Dashboard &amp; Collection | FlipPlay</title>
+        <link rel="stylesheet" href="/src/output.css">
         <style>
-            :root { --bg-main: url(../icons/BACKGROUND.png); }
+            :root { --bg-main: url(/icons/background.webp); }
             body {
                 background-image: var(--bg-main);
                 background-size: cover;
@@ -34,8 +36,8 @@
         <!-- HEADER -->
         <header class="bg-header text-white px-6 sticky top-0 z-50 shadow-md">
             <nav class="flex items-center justify-between" aria-label="Main navigation">
-                <a href="./index.html#home">
-                    <img src="../icons/LOGO.png" alt="FlipPlay" class="w-20 h-20 transition-transform duration-300 hover:scale-110" />
+                <a href="/#home">
+                    <img src="/icons/logo.webp" alt="FlipPlay — Back to Home" width="80" height="57" decoding="async" class="w-20 h-auto transition-transform duration-300 hover:scale-110" />
                 </a>
 
                 <button type="button" id="menu-btn" class="md:hidden p-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-200" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">
@@ -45,10 +47,10 @@
                 </button>
 
                 <ul id="menu" class="hidden md:flex absolute md:static top-full left-0 w-full md:w-auto flex-col md:flex-row md:items-center gap-1 md:gap-8 bg-header md:bg-transparent px-6 py-4 md:p-0 shadow-md md:shadow-none">
-                    <li><a href="./index.html#home" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Home</a></li>
-                    <li><a href="./index.html#about" class="block py-2 md:py-0 transition-colors hover:text-blue-200">About</a></li>
-                    <li><a href="./vibe-grid.html" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Vibe Grid</a></li>
-                    <li><a href="./index.html#features" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Features</a></li>
+                    <li><a href="/#home" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Home</a></li>
+                    <li><a href="/#about" class="block py-2 md:py-0 transition-colors hover:text-blue-200">About</a></li>
+                    <li><a href="/catalog" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Catalog</a></li>
+                    <li><a href="/#features" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Features</a></li>
                 </ul>
             </nav>
         </header>
@@ -66,10 +68,10 @@
                     <h1 id="denied-title" class="text-3xl font-bold text-red-800 mb-3">Login Required</h1>
                     <p id="denied-msg" class="text-gray-700 text-lg mb-6">Please login to view your dashboard and saved collection.</p>
                     <div class="flex flex-wrap justify-center gap-4">
-                        <a href="./login.html" class="bg-button text-white px-6 py-3 rounded-xl font-bold transition hover:brightness-110">
+                        <a href="/login" class="bg-button text-white px-6 py-3 rounded-xl font-bold transition hover:brightness-110">
                             Go to Login
                         </a>
-                        <a href="./register.html" class="bg-card text-white px-6 py-3 rounded-xl font-bold transition hover:brightness-110">
+                        <a href="/register" class="bg-card text-white px-6 py-3 rounded-xl font-bold transition hover:brightness-110">
                             Create Account
                         </a>
                     </div>
@@ -88,10 +90,10 @@
                         </div>
 
                         <div class="flex flex-wrap gap-3">
-                            <a href="./vibe-grid.html" class="bg-button text-white px-5 py-2.5 rounded-xl font-bold transition hover:brightness-110 hover:shadow-md">
-                                Explore Vibe Grid
+                            <a href="/catalog" class="bg-button text-white px-5 py-2.5 rounded-xl font-bold transition hover:brightness-110 hover:shadow-md">
+                                Explore Catalog
                             </a>
-                            <a id="creator-studio-link" href="./creator-studio.html" class="hidden bg-card text-white px-5 py-2.5 rounded-xl font-bold transition hover:brightness-110 hover:shadow-md">
+                            <a id="creator-studio-link" href="/creator-studio" class="hidden bg-card text-white px-5 py-2.5 rounded-xl font-bold transition hover:brightness-110 hover:shadow-md">
                                 Open Creator Studio
                             </a>
                         </div>
@@ -127,7 +129,7 @@
                         <div id="collection-empty" class="hidden bg-white/80 backdrop-blur-sm rounded-2xl p-10 text-center shadow-lg border border-white/60">
                             <h3 class="text-2xl font-bold text-gray-800 mb-2">Your collection is empty</h3>
                             <p class="text-gray-600 mb-6">Browse FlipPlay and click <strong>+ Add to Collection</strong> on titles you love.</p>
-                            <a href="./vibe-grid.html" class="inline-block bg-button text-white px-8 py-3 rounded-[16px] font-bold transition hover:scale-105 hover:brightness-110">
+                            <a href="/catalog" class="inline-block bg-button text-white px-8 py-3 rounded-[16px] font-bold transition hover:scale-105 hover:brightness-110">
                                 Browse Content
                             </a>
                         </div>
@@ -147,9 +149,9 @@
             </div>
         </footer>
 
-        <script src="./js/config.js"></script>
-        <script src="./js/api.js"></script>
-        <script src="./js/nav.js"></script>
+        <script src="/src/js/config.js"></script>
+        <script src="/src/js/api.js"></script>
+        <script src="/src/js/nav.js"></script>
         <script>
             const api = window.FlipPlayAPI;
 
@@ -216,10 +218,11 @@
                 $grid.innerHTML = collectionItems.map(item => `
                     <article class="group bg-white rounded-[20px] overflow-hidden text-center w-full max-w-xs mx-auto shadow flex flex-col transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                         <div class="overflow-hidden rounded-t-[20px] bg-gray-100">
-                            <img src="${api.esc(item.thumbnail_url || '../icons/LOGO.png')}"
+                            <img src="${api.esc(item.thumbnail_url || '/icons/logo.webp')}"
                                  alt="Cover of ${api.esc(item.title)}"
                                  loading="lazy"
-                                 onerror="this.onerror=null;this.src='../icons/LOGO.png';"
+                                 decoding="async"
+                                 onerror="this.onerror=null;this.src='/icons/logo.webp';"
                                  class="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-110">
                         </div>
                         <div class="p-4 flex-1 flex flex-col justify-between">

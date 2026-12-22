@@ -59,13 +59,13 @@
 
             const dashCls = currentPage === 'dashboard' ? 'text-white underline underline-offset-4 font-bold' : 'text-white/95 font-semibold';
             addItem(
-                `<a href="./dashboard.html" class="block py-2 md:py-0 transition-colors hover:text-white ${dashCls}">Dashboard</a>`
+                `<a href="/dashboard" class="block py-2 md:py-0 transition-colors hover:text-white ${dashCls}">Dashboard</a>`
             );
 
             if (api.isCreator(user)) {
                 const activeCls = currentPage === 'creator-studio' ? 'text-white underline underline-offset-4 font-bold' : 'text-yellow-100 font-semibold';
                 addItem(
-                    `<a href="./creator-studio.html" class="block py-2 md:py-0 transition-colors hover:text-white ${activeCls}">Creator Studio</a>`
+                    `<a href="/creator-studio" class="block py-2 md:py-0 transition-colors hover:text-white ${activeCls}">Creator Studio</a>`
                 );
             }
 
@@ -79,7 +79,7 @@
             if (logoutBtn) {
                 logoutBtn.addEventListener('click', async () => {
                     api.setButtonLoading(logoutBtn, true, 'Logging out...');
-                    await api.logout('./login.html');
+                    await api.logout('/login');
                 });
             }
         } else {
@@ -87,10 +87,10 @@
             const registerCls = currentPage === 'register' ? 'text-white underline underline-offset-4 font-bold' : 'text-blue-100';
 
             addItem(
-                `<a href="./login.html" class="block py-2 md:py-0 transition-colors hover:text-white ${loginCls}">Login</a>`
+                `<a href="/login" class="block py-2 md:py-0 transition-colors hover:text-white ${loginCls}">Login</a>`
             );
             addItem(
-                `<a href="./register.html" class="block py-2 md:py-0 transition-colors hover:text-white ${registerCls}">Sign Up</a>`
+                `<a href="/register" class="block py-2 md:py-0 transition-colors hover:text-white ${registerCls}">Sign Up</a>`
             );
         }
     }

@@ -3,11 +3,13 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="FlipPlay Creator Studio: upload and manage your content and covers.">
-        <title>Creator Studio | FlipPlay</title>
-        <link rel="stylesheet" href="./output.css">
+        <meta name="description" content="FlipPlay Creator Studio: publish, edit, and manage anime, drama, manga, and light novel titles with cover image uploads.">
+        <meta name="robots" content="noindex, nofollow">
+        <link rel="canonical" href="http://localhost:8000/creator-studio">
+        <title>Creator Studio — Manage Content | FlipPlay</title>
+        <link rel="stylesheet" href="/src/output.css">
         <style>
-            :root { --bg-main: url(../icons/BACKGROUND.png); }
+            :root { --bg-main: url(/icons/background.webp); }
             body {
                 background-image: var(--bg-main);
                 background-size: cover;
@@ -28,8 +30,8 @@
         <!-- HEADER -->
         <header class="bg-header text-white px-6 sticky top-0 z-50 shadow-md">
             <nav class="flex items-center justify-between" aria-label="Main navigation">
-                <a href="./index.html#home">
-                    <img src="../icons/LOGO.png" alt="FlipPlay" class="w-20 h-20 transition-transform duration-300 hover:scale-110" />
+                <a href="/#home">
+                    <img src="/icons/logo.webp" alt="FlipPlay — Back to Home" width="80" height="57" decoding="async" class="w-20 h-auto transition-transform duration-300 hover:scale-110" />
                 </a>
 
                 <button type="button" id="menu-btn" class="md:hidden p-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-200" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">
@@ -39,10 +41,10 @@
                 </button>
 
                 <ul id="menu" class="hidden md:flex absolute md:static top-full left-0 w-full md:w-auto flex-col md:flex-row md:items-center gap-1 md:gap-8 bg-header md:bg-transparent px-6 py-4 md:p-0 shadow-md md:shadow-none">
-                    <li><a href="./index.html#home" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Home</a></li>
-                    <li><a href="./index.html#about" class="block py-2 md:py-0 transition-colors hover:text-blue-200">About</a></li>
-                    <li><a href="./vibe-grid.html" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Vibe Grid</a></li>
-                    <li><a href="./index.html#features" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Features</a></li>
+                    <li><a href="/#home" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Home</a></li>
+                    <li><a href="/#about" class="block py-2 md:py-0 transition-colors hover:text-blue-200">About</a></li>
+                    <li><a href="/catalog" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Catalog</a></li>
+                    <li><a href="/#features" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Features</a></li>
                 </ul>
             </nav>
         </header>
@@ -55,11 +57,11 @@
                     <h1 id="denied-title" class="text-3xl font-bold text-red-800 mb-3">Access Restricted</h1>
                     <p id="denied-msg" class="text-gray-700 text-lg mb-6"></p>
                     <div class="flex flex-wrap justify-center gap-4">
-                        <a href="./login.html" id="denied-login" class="bg-button text-white px-6 py-3 rounded-xl font-bold transition hover:brightness-110">
+                        <a href="/login" id="denied-login" class="bg-button text-white px-6 py-3 rounded-xl font-bold transition hover:brightness-110">
                             Go to Login
                         </a>
-                        <a href="./vibe-grid.html" class="bg-card text-white px-6 py-3 rounded-xl font-bold transition hover:brightness-110">
-                            Back to Vibe Grid
+                        <a href="/catalog" class="bg-card text-white px-6 py-3 rounded-xl font-bold transition hover:brightness-110">
+                            Back to Catalog
                         </a>
                     </div>
                 </section>
@@ -76,8 +78,8 @@
                             <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Creator Studio</h1>
                             <p id="creator-greeting" class="text-gray-600 mt-1">Publish new anime, drama, manga, or light novels with cover uploads.</p>
                         </div>
-                        <a href="./vibe-grid.html" class="bg-card text-white px-5 py-2.5 rounded-xl font-bold transition hover:brightness-110">
-                            View Main Grid &rarr;
+                        <a href="/catalog" class="bg-card text-white px-5 py-2.5 rounded-xl font-bold transition hover:brightness-110">
+                            View Catalog &rarr;
                         </a>
                     </div>
 
@@ -189,9 +191,9 @@
             </div>
         </footer>
 
-        <script src="./js/config.js"></script>
-        <script src="./js/api.js"></script>
-        <script src="./js/nav.js"></script>
+        <script src="/src/js/config.js"></script>
+        <script src="/src/js/api.js"></script>
+        <script src="/src/js/nav.js"></script>
         <script>
             const api = window.FlipPlayAPI;
 
@@ -311,9 +313,11 @@
                 $grid.innerHTML = studioItems.map(item => `
                     <article class="bg-white rounded-[20px] overflow-hidden shadow flex flex-col">
                         <div class="bg-gray-100 h-56 overflow-hidden">
-                            <img src="${api.esc(item.thumbnail_url || '../icons/LOGO.png')}"
+                            <img src="${api.esc(item.thumbnail_url || '/icons/logo.webp')}"
                                  alt="Cover of ${api.esc(item.title)}"
-                                 onerror="this.onerror=null;this.src='../icons/LOGO.png';"
+                                 loading="lazy"
+                                 decoding="async"
+                                 onerror="this.onerror=null;this.src='/icons/logo.webp';"
                                  class="w-full h-full object-cover">
                         </div>
                         <div class="p-5 flex-1 flex flex-col justify-between">

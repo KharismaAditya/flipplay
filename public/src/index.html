@@ -3,13 +3,15 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="FlipPlay is a digital entertainment platform to watch anime and dramas, and read manga and light novels in one place.">
-        <title>FlipPlay</title>
+        <meta name="description" content="FlipPlay brings anime, dramas, manga, and light novels together in one platform. Discover, stream, read, and save your favorite titles effortlessly.">
+        <link rel="canonical" href="http://localhost:8000/">
+        <title>FlipPlay — Watch Anime, Dramas, Manga &amp; Light Novels</title>
 
-        <link rel="stylesheet" href="./output.css">
+        <link rel="preload" as="image" href="/icons/hero.webp">
+        <link rel="stylesheet" href="/src/output.css">
         <style>
             :root {
-                --bg-main: url(../icons/BACKGROUND.png);
+                --bg-main: url(/icons/background.webp);
             }
 
             body {
@@ -30,8 +32,8 @@
         <!-- HEADER -->
         <header class="bg-header text-text px-6 sticky top-0 z-50 shadow-md">
             <nav class="flex items-center justify-between" aria-label="Main navigation">
-                <a href="#home">
-                    <img src="../icons/LOGO.png" alt="FlipPlay" class="w-20 h-20 transition-transform duration-300 hover:scale-110" />
+                <a href="/#home">
+                    <img src="/icons/logo.webp" alt="FlipPlay — Back to Home" width="80" height="57" decoding="async" class="w-20 h-auto transition-transform duration-300 hover:scale-110" />
                 </a>
 
                 <!-- Tombol menu (mobile) -->
@@ -45,7 +47,7 @@
                     <li><a href="#home" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Home</a></li>
                     <li><a href="#about" class="block py-2 md:py-0 transition-colors hover:text-blue-200">About</a></li>
                     <li><a href="#content" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Content</a></li>
-                    <li><a href="./vibe-grid.html" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Vibe Grid</a></li>
+                    <li><a href="/catalog" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Catalog</a></li>
                     <li><a href="#features" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Features</a></li>
                 </ul>
             </nav>
@@ -55,23 +57,23 @@
 
             <!-- HERO -->
             <section id="home" class="relative text-center py-24 md:py-40 px-6 overflow-hidden" aria-labelledby="hero-title">
-                <div class="absolute inset-0 bg-cover bg-center scale-105" style="background-image: url('../icons/HERO.png');" aria-hidden="true"></div>
+                <div class="absolute inset-0 bg-cover bg-center scale-105" style="background-image: url('/icons/hero.webp');" aria-hidden="true"></div>
 
                 <div class="relative z-10">
                     <h1 id="hero-title" class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white drop-shadow-lg">
-                        "Your Entertainment, all in One Place"
+                        Your Entertainment, All in One Place
                     </h1>
                     <p class="text-lg sm:text-xl md:text-2xl font-bold mb-4 text-white drop-shadow-md">
-                        Watch anime, read manga, enjoy light novels in one platform.
+                        Watch anime, read manga, and enjoy light novels in one platform.
                     </p>
 
                     <!-- Aksi yang berpindah halaman/bagian memakai <a>, bukan <button> -->
                     <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto my-6">
-                        <a id="hero-cta-btn" href="./register.html" class="bg-button text-white text-center px-3 py-2 rounded flex-1 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95 focus-visible:ring-2 focus-visible:ring-white">
+                        <a id="hero-cta-btn" href="/register" class="bg-button text-white text-center px-3 py-2 rounded flex-1 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95 focus-visible:ring-2 focus-visible:ring-white">
                             GET STARTED
                         </a>
 
-                        <a href="./vibe-grid.html" class="bg-button text-white text-center px-3 py-2 rounded flex-1 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95 focus-visible:ring-2 focus-visible:ring-white">
+                        <a href="/catalog" class="bg-button text-white text-center px-3 py-2 rounded flex-1 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95 focus-visible:ring-2 focus-visible:ring-white">
                             EXPLORE
                         </a>
                     </div>
@@ -83,8 +85,12 @@
                 <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     <figure class="flex justify-center">
                         <img
-                            src="../icons/LOGO.png"
-                            alt="FlipPlay Logo"
+                            src="/icons/logo.webp"
+                            alt="FlipPlay logo — digital entertainment platform for anime, drama, manga, and light novels"
+                            width="600"
+                            height="424"
+                            loading="lazy"
+                            decoding="async"
                             class="w-full max-w-xs md:max-w-md h-auto object-contain transition-transform duration-500 hover:scale-105 hover:-rotate-2"
                         />
                     </figure>
@@ -113,8 +119,12 @@
                 <article class="group bg-white rounded-[20px] overflow-hidden text-center w-full max-w-xs mx-auto shadow transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                     <div class="overflow-hidden rounded-t-[20px]">
                         <img
-                            src="../icons/STREAMING.jpg"
-                            alt="Video Streaming"
+                            src="/icons/streaming.webp"
+                            alt="Streaming anime and drama scenes on FlipPlay"
+                            width="600"
+                            height="338"
+                            loading="lazy"
+                            decoding="async"
                             class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110"
                         >
                     </div>
@@ -129,8 +139,12 @@
                 <article class="group bg-white rounded-[20px] overflow-hidden text-center w-full max-w-xs mx-auto shadow transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                     <div class="overflow-hidden rounded-t-[20px]">
                         <img
-                            src="../icons/MANGA.jpg"
-                            alt="Reading"
+                            src="/icons/manga.webp"
+                            alt="Reading manga panels and light novels digitally"
+                            width="600"
+                            height="390"
+                            loading="lazy"
+                            decoding="async"
                             class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110"
                         >
                     </div>
@@ -145,8 +159,12 @@
                 <article class="group bg-white rounded-[20px] overflow-hidden text-center w-full max-w-xs mx-auto shadow transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                     <div class="overflow-hidden rounded-t-[20px]">
                         <img
-                            src="../icons/DISCOVER.jpg"
-                            alt="Discover"
+                            src="/icons/discover.webp"
+                            alt="Discovering new anime, drama, and reading recommendations"
+                            width="600"
+                            height="600"
+                            loading="lazy"
+                            decoding="async"
                             class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110"
                         >
                     </div>
@@ -161,8 +179,12 @@
                 <article class="group bg-white rounded-[20px] overflow-hidden text-center w-full max-w-xs mx-auto shadow transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                     <div class="overflow-hidden rounded-t-[20px]">
                         <img
-                            src="../icons/ONE.jpg"
-                            alt="One Platform"
+                            src="/icons/one-platform.webp"
+                            alt="Switching seamlessly between watching and reading on one unified platform"
+                            width="600"
+                            height="430"
+                            loading="lazy"
+                            decoding="async"
                             class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110"
                         >
                     </div>
@@ -177,7 +199,7 @@
 
             <!-- EXPLORE CONTENT -->
             <section id="content" class="relative text-center py-20 overflow-hidden" aria-labelledby="content-title">
-                <div class="absolute inset-0 bg-cover bg-center scale-105" style="background-image: url('../icons/EXPLORESECTION.png');" aria-hidden="true"></div>
+                <div class="absolute inset-0 bg-cover bg-center scale-105" style="background-image: url('/icons/explore-section.webp');" aria-hidden="true"></div>
 
                 <header class="relative z-10 px-6">
                     <h2 id="content-title" class="text-3xl md:text-5xl font-bold mb-4 text-white drop-shadow-lg">
@@ -192,13 +214,13 @@
                     <!-- Anime -->
                     <article class="group relative w-full max-w-xs h-[470px] mx-auto rounded-[20px] overflow-hidden shadow transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
                         <!-- Gambar dekoratif: judul kartu sudah menjelaskan isinya -->
-                        <img src="../icons/VIDEO.jpg" alt=""
+                        <img src="/icons/anime.webp" alt="" width="600" height="1067" loading="lazy" decoding="async"
                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                         <div class="absolute inset-0 bg-white/20 transition-colors duration-300 group-hover:bg-black/30" aria-hidden="true"></div>
 
                         <div class="relative z-10 h-full flex flex-col justify-end items-center">
                             <h3 class="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-[2px_2px_3px_rgba(0,0,0,0.8)]">ANIME</h3>
-                            <a href="./vibe-grid.html#anime" class="bg-button text-white text-xl text-center w-[220px] py-4 rounded-[20px] mb-8 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
+                            <a href="/catalog#anime" class="bg-button text-white text-xl text-center w-[220px] py-4 rounded-[20px] mb-8 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
                                 EXPLORE<span class="sr-only"> Anime</span>
                             </a>
                         </div>
@@ -206,13 +228,13 @@
 
                     <!-- Drama -->
                     <article class="group relative w-full max-w-xs h-[470px] mx-auto rounded-[20px] overflow-hidden shadow transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                        <img src="../icons/DRAMA.jpg" alt=""
+                        <img src="/icons/drama.webp" alt="" width="600" height="850" loading="lazy" decoding="async"
                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                         <div class="absolute inset-0 bg-white/20 transition-colors duration-300 group-hover:bg-black/30" aria-hidden="true"></div>
 
                         <div class="relative z-10 h-full flex flex-col justify-end items-center">
                             <h3 class="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-[2px_2px_3px_rgba(0,0,0,0.8)]">DRAMA</h3>
-                            <a href="./vibe-grid.html#drama" class="bg-button text-white text-xl text-center w-[220px] py-4 rounded-[20px] mb-8 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
+                            <a href="/catalog#drama" class="bg-button text-white text-xl text-center w-[220px] py-4 rounded-[20px] mb-8 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
                                 EXPLORE<span class="sr-only"> Drama</span>
                             </a>
                         </div>
@@ -220,13 +242,13 @@
 
                     <!-- Light Novel -->
                     <article class="group relative w-full max-w-xs h-[470px] mx-auto rounded-[20px] overflow-hidden shadow transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                        <img src="../icons/LN.jpg" alt=""
+                        <img src="/icons/light-novel.webp" alt="" width="600" height="853" loading="lazy" decoding="async"
                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                         <div class="absolute inset-0 bg-white/20 transition-colors duration-300 group-hover:bg-black/30" aria-hidden="true"></div>
 
                         <div class="relative z-10 h-full flex flex-col justify-end items-center">
                             <h3 class="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-[2px_2px_3px_rgba(0,0,0,0.8)]">LIGHT NOVEL</h3>
-                            <a href="./vibe-grid.html#novel" class="bg-button text-white text-xl text-center w-[220px] py-4 rounded-[20px] mb-8 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
+                            <a href="/catalog#novel" class="bg-button text-white text-xl text-center w-[220px] py-4 rounded-[20px] mb-8 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
                                 EXPLORE<span class="sr-only"> Light Novel</span>
                             </a>
                         </div>
@@ -234,13 +256,13 @@
 
                     <!-- Manga -->
                     <article class="group relative w-full max-w-xs h-[470px] mx-auto rounded-[20px] overflow-hidden shadow transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                        <img src="../icons/COVERMANGA.jpg" alt=""
+                        <img src="/icons/cover-manga.webp" alt="" width="512" height="726" loading="lazy" decoding="async"
                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                         <div class="absolute inset-0 bg-white/20 transition-colors duration-300 group-hover:bg-black/30" aria-hidden="true"></div>
 
                         <div class="relative z-10 h-full flex flex-col justify-end items-center">
                             <h3 class="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-[2px_2px_3px_rgba(0,0,0,0.8)]">MANGA</h3>
-                            <a href="./vibe-grid.html#manga" class="bg-button text-white text-xl text-center w-[220px] py-4 rounded-[20px] mb-8 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
+                            <a href="/catalog#manga" class="bg-button text-white text-xl text-center w-[220px] py-4 rounded-[20px] mb-8 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
                                 EXPLORE<span class="sr-only"> Manga</span>
                             </a>
                         </div>
@@ -256,7 +278,7 @@
                             <h2 id="latest-title" class="text-2xl md:text-3xl font-bold text-gray-800">Latest on FlipPlay</h2>
                             <p class="text-gray-700">Freshly published directly from the FlipPlay API.</p>
                         </div>
-                        <a href="./vibe-grid.html" class="bg-button text-white px-5 py-2.5 rounded-xl font-bold transition hover:brightness-110 hover:shadow-md">
+                        <a href="/catalog" class="bg-button text-white px-5 py-2.5 rounded-xl font-bold transition hover:brightness-110 hover:shadow-md">
                             VIEW ALL &rarr;
                         </a>
                     </div>
@@ -273,7 +295,7 @@
 
                     <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-lg border border-white/50">
                         <h2 id="why-title" class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
-                            WHY CHOOSE FLIPPLAY??
+                            Why Choose FlipPlay?
                         </h2>
 
                         <p class="text-gray-700 text-base md:text-lg leading-relaxed">
@@ -299,8 +321,12 @@
 
                     <figure class="flex justify-center">
                         <img
-                            src="../icons/WHY HARUS INI.png"
-                            alt="Denji"
+                            src="/icons/why-choose-flipplay.webp"
+                            alt="Anime character illustration highlighting why viewers choose FlipPlay"
+                            width="700"
+                            height="583"
+                            loading="lazy"
+                            decoding="async"
                             class="w-full max-w-md h-auto object-contain rounded-[15px] shadow-2xl transition-transform duration-500 hover:scale-105 hover:rotate-1"
                         />
                     </figure>
@@ -308,7 +334,7 @@
             </section>
 
             <!-- CTA -->
-            <section id = "cta" class="flex px-6 pt-5 pb-20 justify-center items-center" aria-labelledby="cta-title">
+            <section id="cta" class="flex px-6 pt-5 pb-20 justify-center items-center" aria-labelledby="cta-title">
                 <div class="bg-white/70 rounded-2xl text-center px-6 md:px-10 py-10 shadow transition duration-300 hover:shadow-2xl w-full max-w-2xl">
                     <h2 id="cta-title" class="font-bold text-2xl md:text-4xl">
                         Ready to Enter the World of Entertainment?
@@ -319,10 +345,10 @@
                     </p>
 
                     <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                        <a id="cta-primary-btn" href="./register.html" class="inline-block bg-button text-white text-xl text-center px-8 py-4 rounded-[20px] font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
+                        <a id="cta-primary-btn" href="/register" class="inline-block bg-button text-white text-xl text-center px-8 py-4 rounded-[20px] font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
                             CREATE ACCOUNT
                         </a>
-                        <a id="cta-secondary-btn" href="./login.html" class="inline-block bg-card text-white text-xl text-center px-8 py-4 rounded-[20px] font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
+                        <a id="cta-secondary-btn" href="/login" class="inline-block bg-card text-white text-xl text-center px-8 py-4 rounded-[20px] font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
                             LOGIN
                         </a>
                     </div>
@@ -343,16 +369,16 @@
                     <a href="#about" class="transition-colors hover:text-white hover:underline underline-offset-4">About</a>
                     <a href="#features" class="transition-colors hover:text-white hover:underline underline-offset-4">Features</a>
                     <a href="#content" class="transition-colors hover:text-white hover:underline underline-offset-4">Categories</a>
-                    <a href="./vibe-grid.html" class="transition-colors hover:text-white hover:underline underline-offset-4">Vibe Grid</a>
+                    <a href="/catalog" class="transition-colors hover:text-white hover:underline underline-offset-4">Catalog</a>
                 </nav>
 
                 <p class="text-gray-500 text-sm"><small class="text-sm">&copy; 2026 FlipPlay. All rights reserved.</small></p>
             </div>
         </footer>
 
-        <script src="./js/config.js"></script>
-        <script src="./js/api.js"></script>
-        <script src="./js/nav.js"></script>
+        <script src="/src/js/config.js"></script>
+        <script src="/src/js/api.js"></script>
+        <script src="/src/js/nav.js"></script>
         <script>
             function syncHomeCta() {
                 const api = window.FlipPlayAPI;
@@ -362,15 +388,15 @@
                 const ctaSecondary = document.getElementById('cta-secondary-btn');
 
                 if (heroBtn) {
-                    heroBtn.href = loggedIn ? './dashboard.html' : './register.html';
+                    heroBtn.href = loggedIn ? '/dashboard' : '/register';
                     heroBtn.textContent = loggedIn ? 'DASHBOARD' : 'GET STARTED';
                 }
                 if (ctaPrimary) {
-                    ctaPrimary.href = loggedIn ? './dashboard.html' : './register.html';
+                    ctaPrimary.href = loggedIn ? '/dashboard' : '/register';
                     ctaPrimary.textContent = loggedIn ? 'GO TO DASHBOARD' : 'CREATE ACCOUNT';
                 }
                 if (ctaSecondary) {
-                    ctaSecondary.href = loggedIn ? './vibe-grid.html' : './login.html';
+                    ctaSecondary.href = loggedIn ? '/catalog' : '/login';
                     ctaSecondary.textContent = loggedIn ? 'EXPLORE CONTENT' : 'LOGIN';
                 }
             }
@@ -392,9 +418,11 @@
                     grid.innerHTML = items.map(item => `
                         <article class="group bg-white rounded-[20px] overflow-hidden text-center shadow transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                             <div class="overflow-hidden bg-gray-100">
-                                <img src="${api.esc(item.thumbnail_url || '../icons/LOGO.png')}"
+                                <img src="${api.esc(item.thumbnail_url || '/icons/logo.webp')}"
                                      alt="Cover of ${api.esc(item.title)}"
-                                     onerror="this.onerror=null;this.src='../icons/LOGO.png';"
+                                     loading="lazy"
+                                     decoding="async"
+                                     onerror="this.onerror=null;this.src='/icons/logo.webp';"
                                      class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110">
                             </div>
                             <div class="p-4">
