@@ -1,8 +1,93 @@
-# FlipPlay
+<div align="center">
+  <img src="public/icons/logo.webp" alt="FlipPlay Logo" width="96" />
+  <h1>FlipPlay</h1>
+  <p><strong>Platform katalog & koleksi media full-stack dengan Laravel 13, JWT Auth, dan Creator Studio.</strong></p>
 
-Full-stack web app built with **Laravel 13**, combining a **JWT-authenticated REST API** (`/api/*`) and static **HTML + Tailwind CSS** pages served from `public/src/`. Includes role-based access control (`user` vs `creator`), personal media collections, and **Creator Studio** with thumbnail uploads.
+  <p>
+    <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel 13" />
+    <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.3+" />
+    <img src="https://img.shields.io/badge/Auth-JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT Auth" />
+    <img src="https://img.shields.io/badge/CSS-Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+    <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Ready" />
+  </p>
 
-## Structure
+  <p>
+    <a href="#-fitur-utama">Fitur</a> •
+    <a href="#-quick-start">Quick Start</a> •
+    <a href="#-halaman">Halaman</a> •
+    <a href="#-api-overview">API</a> •
+    <a href="#-docker--deployment">Docker</a>
+  </p>
+</div>
+
+---
+
+FlipPlay menggabungkan **REST API berautentikasi JWT** (`/api/*`) dan frontend statis **HTML + Tailwind CSS** (`public/src/`) dalam satu project **Laravel 13**.
+
+## ✨ Fitur Utama
+
+- **Autentikasi JWT** — Register, login, logout (revoke token), dan profil user aktif (`/api/me`).
+- **Role-Based Access Control** — Akses terpisah antara `user` dan `creator` via middleware `jwt.auth` & `role:creator`.
+- **Katalog Media Publik** — Daftar dan detail media dengan modal preview.
+- **Koleksi Pribadi** — User dapat menambah, melihat, dan menghapus media dari koleksinya.
+- **Creator Studio** — CRUD media khusus role `creator` lengkap dengan upload thumbnail.
+- **Same-Origin Frontend** — Semua halaman disajikan langsung dari `public/src/` dengan `API_BASE_URL: '/api'`.
+
+## 🚀 Quick Start
+
+**Prasyarat:** PHP `8.3+`, Composer, dan SQLite (default di `.env.example`, bisa diganti MySQL/PostgreSQL).
+
+```bash
+composer install
+cp .env.example .env      # Windows PowerShell: copy .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve
+```
+
+Buka **`http://localhost:8000`** (API base URL: `http://localhost:8000/api`).
+
+### Akun Demo (Seeder)
+
+| Role | Email | Password |
+| :---: | --- | --- |
+| `user` | `user@flipplay.test` | `password` |
+| `creator` | `creator@flipplay.test` | `password` |
+
+> `DatabaseSeeder` juga membuat **5 user acak**, **15 media** milik demo creator, dan mengisi koleksi tiap user acak dengan **1–4 media**.
+
+## 🗺️ Halaman
+
+| URL | File | Deskripsi |
+| --- | --- | --- |
+| `/` | `public/src/index.html` | Landing page |
+| `/catalog` | `public/src/vibe-grid.html` | Katalog media publik (`/vibe-grid` → 301 ke `/catalog`) |
+| `/login` | `public/src/login.html` | Login & penyimpanan token JWT |
+| `/register` | `public/src/register.html` | Registrasi akun (`user` / `creator`) |
+| `/dashboard` | `public/src/dashboard.html` | Dashboard & koleksi pribadi user |
+| `/creator-studio` | `public/src/creator-studio.html` | Kelola media & upload thumbnail (khusus `creator`) |
+| `/sitemap.xml` | `routes/web.php` | Sitemap dinamis (`/` & `/catalog`) |
+
+## 🔌 API Overview
+
+| Method | Endpoint | Auth | Keterangan |
+| :---: | --- | :---: | --- |
+| `POST` | `/api/register` | Public | Daftar akun `user` atau `creator` |
+| `POST` | `/api/login` | Public | Login & dapatkan JWT token |
+| `GET` | `/api/media`, `/api/media/{media}` | Public | List & detail media |
+| `POST` | `/api/logout` | `jwt.auth` | Revoke token |
+| `GET` | `/api/me` | `jwt.auth` | Profil user saat ini |
+| `GET` / `POST` | `/api/users` | `jwt.auth` | List & tambah user |
+| `GET` | `/api/users/{user}` | `jwt.auth` | Detail user |
+| `GET` / `POST` / `DELETE` | `/api/users/{user}/collection` (`/{media}`) | `jwt.auth` | Kelola koleksi media user |
+| `CRUD` | `/api/creator-studio/media` | `jwt.auth` + `role:creator` | `apiResource` Creator Studio |
+| `POST` | `/api/creator-studio/media/{media}/thumbnail` | `jwt.auth` + `role:creator` | Upload cover/thumbnail |
+
+## 📂 Struktur Folder
+
+<details>
+<summary>Klik untuk melihat struktur utama <code>flipplay-api/</code></summary>
 
 ```text
 flipplay-api/
@@ -17,16 +102,16 @@ flipplay-api/
 │   ├── icons/                       # images & logo assets (png/jpg/webp)
 │   └── src/
 │       ├── index.html               # /
-│       ├── vibe-grid.html           # /catalog (/vibe-grid redirects 301)
+│       ├── vibe-grid.html           # /catalog
 │       ├── login.html               # /login
 │       ├── register.html            # /register
 │       ├── dashboard.html           # /dashboard
 │       ├── creator-studio.html      # /creator-studio
-│       ├── main.css / output.css    # Tailwind CSS source & compiled output
+│       ├── main.css / output.css    # Tailwind CSS source & output
 │       └── js/
-│           ├── config.js            # API_BASE_URL: '/api' (same-origin)
+│           ├── config.js            # API_BASE_URL: '/api'
 │           ├── api.js               # JWT fetch wrapper & auth storage
-│           ├── nav.js               # role-aware navbar & logout handler
+│           ├── nav.js               # role-aware navbar & logout
 │           └── media-modal.js       # media detail modal
 ├── routes/
 │   ├── api.php                      # REST API routes
@@ -37,75 +122,24 @@ flipplay-api/
 └── .env.example
 ```
 
-## Prerequisites
+</details>
 
-- PHP 8.3+ & Composer
-- SQLite (default in `.env.example`), or MySQL / PostgreSQL if configured
-- Docker (optional)
-
-## Quick Start
-
-```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate --seed
-php artisan storage:link
-php artisan serve
-```
-
-> On Windows PowerShell, use `copy .env.example .env`.
-
-App runs at `http://localhost:8000` (API at `http://localhost:8000/api`). `public/src/js/config.js` uses same-origin `API_BASE_URL: '/api'`.
-
-### Pages
-
-| URL | File | Description |
-| --- | --- | --- |
-| `/` | `public/src/index.html` | Landing page |
-| `/catalog` | `public/src/vibe-grid.html` | Public media catalog (`/vibe-grid` 301-redirects here) |
-| `/login` | `public/src/login.html` | Login (stores JWT token) |
-| `/register` | `public/src/register.html` | Register (`user` or `creator`) |
-| `/dashboard` | `public/src/dashboard.html` | User dashboard & collection |
-| `/creator-studio` | `public/src/creator-studio.html` | Creator-only media CRUD & thumbnail upload |
-| `/sitemap.xml` | `routes/web.php` | Dynamic sitemap (`/` and `/catalog`) |
-
-### Seeded Demo Accounts
-
-| Role | Email | Password |
-| --- | --- | --- |
-| `user` | `user@flipplay.test` | `password` |
-| `creator` | `creator@flipplay.test` | `password` |
-
-`DatabaseSeeder` also creates 5 random users, 15 media items owned by the demo creator, and attaches 1–4 random media items to each random user's collection.
-
-## API Overview
-
-| Method | Endpoint | Auth | Notes |
-| --- | --- | --- | --- |
-| `POST` | `/api/register` | Public | Create `user` or `creator` account |
-| `POST` | `/api/login` | Public | Returns JWT token |
-| `GET` | `/api/media`, `/api/media/{media}` | Public | List & view media |
-| `POST` | `/api/logout` | `jwt.auth` | Revoke token |
-| `GET` | `/api/me` | `jwt.auth` | Current user profile |
-| `GET`/`POST` | `/api/users`, `GET /api/users/{user}` | `jwt.auth` | Users |
-| `GET`/`POST`/`DELETE` | `/api/users/{user}/collection` (`/{media}`) | `jwt.auth` | Manage user media collection |
-| `apiResource` | `/api/creator-studio/media` | `jwt.auth` + `role:creator` | Creator CRUD |
-| `POST` | `/api/creator-studio/media/{media}/thumbnail` | `jwt.auth` + `role:creator` | Upload cover image |
-
-## Tests
+## 🧪 Testing
 
 ```bash
 php artisan test
 ```
 
-## Docker / Deployment
+## 🐳 Docker / Deployment
 
-`Dockerfile` uses `php:8.4-cli`, links storage, runs `php artisan migrate --force`, and serves on `0.0.0.0:${PORT:-8000}`.
+`Dockerfile` menggunakan `php:8.4-cli`, membuat symlink storage, menjalankan `php artisan migrate --force`, dan listen di `0.0.0.0:${PORT:-8000}`.
 
 ```bash
 docker build -t flipplay-api .
-docker run -p 8000:8000 -e APP_KEY=base64:... -e APP_URL=http://localhost:8000 flipplay-api
+docker run -p 8000:8000 \
+  -e APP_KEY=base64:... \
+  -e APP_URL=http://localhost:8000 \
+  flipplay-api
 ```
 
-In production, set `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, `APP_URL`, and `CORS_ALLOWED_ORIGINS` (only needed if a separate origin calls `/api`).
+> Untuk produksi, set `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, dan `APP_URL`. Atur `CORS_ALLOWED_ORIGINS` hanya jika API diakses dari origin berbeda.
