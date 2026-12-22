@@ -152,6 +152,7 @@
         <script src="/src/js/config.js"></script>
         <script src="/src/js/api.js"></script>
         <script src="/src/js/nav.js"></script>
+        <script src="/src/js/media-modal.js"></script>
         <script>
             const api = window.FlipPlayAPI;
 
@@ -216,7 +217,7 @@
                 $count.textContent = `${collectionItems.length} item${collectionItems.length === 1 ? '' : 's'}`;
 
                 $grid.innerHTML = collectionItems.map(item => `
-                    <article class="group bg-white rounded-[20px] overflow-hidden text-center w-full max-w-xs mx-auto shadow flex flex-col transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <article data-media-id="${item.id}" class="group bg-white rounded-[20px] overflow-hidden text-center w-full max-w-xs mx-auto shadow flex flex-col cursor-pointer transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                         <div class="overflow-hidden rounded-t-[20px] bg-gray-100">
                             <img src="${api.esc(item.thumbnail_url || '/icons/logo.webp')}"
                                  alt="Cover of ${api.esc(item.title)}"
@@ -227,7 +228,9 @@
                         </div>
                         <div class="p-4 flex-1 flex flex-col justify-between">
                             <div>
-                                <h3 class="text-xl font-bold text-gray-800 clamp-2" title="${api.esc(item.title)}">${api.esc(item.title)}</h3>
+                                <h3 class="text-xl font-bold text-gray-800 clamp-2" title="${api.esc(item.title)}">
+                                    <button type="button" data-detail-id="${item.id}" class="w-full text-center cursor-pointer hover:text-card transition">${api.esc(item.title)}</button>
+                                </h3>
                                 <p class="text-sm font-semibold text-header uppercase mt-1">${api.esc(item.type)} &middot; ${api.esc(item.genre)}</p>
                                 ${item.description ? `<p class="text-sm text-gray-600 mt-2 clamp-2">${api.esc(item.description)}</p>` : ''}
                             </div>
@@ -264,11 +267,8 @@
                 }
             }
 
-            $grid.addEventListener('click', async (e) => {
-                const btn = e.target.closest('button[data-remove-id]');
-                if (!btn || !currentUser) return;
-
-                const mediaId = Number(btn.dataset.removeId);
+            async function removeItem(mediaId, btn) {
+                if (!currentUser) return false;
                 const item = collectionItems.find(m => m.id === mediaId);
                 api.setButtonLoading(btn, true, 'Removing...');
 
@@ -277,10 +277,32 @@
                     collectionItems = collectionItems.filter(m => m.id !== mediaId);
                     renderCollection();
                     showSuccess(`Removed "${item ? item.title : 'item'}" from your collection.`);
+                    return true;
                 } catch (err) {
                     showError(err.message);
                     api.setButtonLoading(btn, false);
+                    return false;
                 }
+            }
+
+            $grid.addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-remove-id]');
+                if (btn) {
+                    removeItem(Number(btn.dataset.removeId), btn);
+                    return;
+                }
+                if (e.target.closest('a, button:not([data-detail-id])')) return;
+                const card = e.target.closest('article[data-media-id]');
+                if (!card) return;
+                const item = collectionItems.find(m => m.id === Number(card.dataset.mediaId));
+                if (!item) return;
+                window.FlipPlayModal.open(item, {
+                    label: 'Remove from Collection',
+                    className: 'px-4 py-2 rounded-xl text-sm font-bold text-white bg-red-600 hover:bg-red-700 transition cursor-pointer',
+                    onClick: async (el) => {
+                        if (await removeItem(item.id, el)) window.FlipPlayModal.close();
+                    },
+                });
             });
 
             $refreshBtn.addEventListener('click', loadCollection);

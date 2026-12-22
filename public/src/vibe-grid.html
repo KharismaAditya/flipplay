@@ -158,6 +158,7 @@
         <script src="/src/js/config.js"></script>
         <script src="/src/js/api.js"></script>
         <script src="/src/js/nav.js"></script>
+        <script src="/src/js/media-modal.js"></script>
         <script>
             const api = window.FlipPlayAPI;
 
@@ -257,7 +258,7 @@
                        </a>`;
 
                 return `
-                <article class="group bg-white rounded-[20px] overflow-hidden text-center w-full max-w-xs mx-auto shadow flex flex-col transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <article data-media-id="${item.id}" class="group bg-white rounded-[20px] overflow-hidden text-center w-full max-w-xs mx-auto shadow flex flex-col cursor-pointer transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                     <div class="overflow-hidden rounded-t-[20px] bg-gray-100">
                         <img src="${api.esc(imgSrc)}"
                              alt="Cover of ${api.esc(item.title)}"
@@ -268,7 +269,9 @@
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-xl font-bold text-gray-800 clamp-2" title="${api.esc(item.title)}">${api.esc(item.title)}</h3>
+                            <h3 class="text-xl font-bold text-gray-800 clamp-2" title="${api.esc(item.title)}">
+                                <button type="button" data-detail-id="${item.id}" class="w-full text-center cursor-pointer hover:text-card transition">${api.esc(item.title)}</button>
+                            </h3>
                             <p class="text-sm font-semibold text-header uppercase mt-1">${api.esc(item.type)} &middot; ${api.esc(item.genre)}</p>
                             ${desc}
                         </div>
@@ -364,10 +367,29 @@
                 renderGrid();
             });
 
-            $grid.addEventListener('click', async (e) => {
-                const btn = e.target.closest('button[data-collect-id]');
-                if (!btn) return;
-                const mediaId = Number(btn.dataset.collectId);
+            function openDetail(mediaId) {
+                const item = state.items.find(m => m.id === mediaId);
+                if (!item) return;
+                const loggedIn = Boolean(api.getToken() && api.getUser());
+                const inCollection = state.collectionIds.has(item.id);
+                const action = loggedIn
+                    ? {
+                        label: inCollection ? 'Remove from Collection' : '+ Add to Collection',
+                        className: `px-4 py-2 rounded-xl text-sm font-bold text-white transition cursor-pointer ${inCollection ? 'bg-red-600 hover:bg-red-700' : 'bg-card hover:brightness-110'}`,
+                        onClick: async (el) => {
+                            await toggleCollection(item.id, el);
+                            openDetail(item.id);
+                        },
+                    }
+                    : {
+                        href: '/login',
+                        label: 'Login to Save',
+                        className: 'inline-block px-4 py-2 rounded-xl text-sm font-semibold text-card border border-card hover:bg-card hover:text-white transition',
+                    };
+                window.FlipPlayModal.open(item, action);
+            }
+
+            async function toggleCollection(mediaId, btn) {
                 const user = api.getUser();
                 if (!user || !api.getToken()) {
                     showToast('Please login first to manage your collection.', true);
@@ -394,6 +416,17 @@
                     showToast(err.message, true);
                     api.setButtonLoading(btn, false);
                 }
+            }
+
+            $grid.addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-collect-id]');
+                if (btn) {
+                    toggleCollection(Number(btn.dataset.collectId), btn);
+                    return;
+                }
+                if (e.target.closest('a, button:not([data-detail-id])')) return;
+                const card = e.target.closest('article[data-media-id]');
+                if (card) openDetail(Number(card.dataset.mediaId));
             });
 
             $retry.addEventListener('click', loadData);
