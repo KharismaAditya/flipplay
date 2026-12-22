@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="The Vibe Grid: browse anime, drama, manga and light novels from the FlipPlay API.">
+        <title>The Vibe Grid | FlipPlay</title>
+
+        <link rel="stylesheet" href="./output.css">
+        <style>
+            :root { --bg-main: url(../icons/BACKGROUND.png); }
+            body {
+                background-image: var(--bg-main);
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-attachment: scroll;
+            }
+            .clamp-2 {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            @keyframes vg-pulse { 50% { opacity: .45; } }
+            .vg-skeleton { animation: vg-pulse 1.4s cubic-bezier(.4, 0, .6, 1) infinite; }
+            @media (prefers-reduced-motion: reduce) { .vg-skeleton { animation: none; } }
+        </style>
+    </head>
+    <body data-page="vibe-grid" class="overflow-x-hidden bg-background min-h-screen flex flex-col">
+        <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-white focus:text-black focus:px-4 focus:py-2">
+            Skip to main content
+        </a>
+
+        <!-- HEADER -->
+        <header class="bg-header text-white px-6 sticky top-0 z-50 shadow-md">
+            <nav class="flex items-center justify-between" aria-label="Main navigation">
+                <a href="./index.html#home">
+                    <img src="../icons/LOGO.png" alt="FlipPlay" class="w-20 h-20 transition-transform duration-300 hover:scale-110" />
+                </a>
+
+                <button type="button" id="menu-btn" class="md:hidden p-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-200" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+
+                <ul id="menu" class="hidden md:flex absolute md:static top-full left-0 w-full md:w-auto flex-col md:flex-row md:items-center gap-1 md:gap-8 bg-header md:bg-transparent px-6 py-4 md:p-0 shadow-md md:shadow-none">
+                    <li><a href="./index.html#home" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Home</a></li>
+                    <li><a href="./index.html#about" class="block py-2 md:py-0 transition-colors hover:text-blue-200">About</a></li>
+                    <li><a href="#vibe-title" class="block py-2 md:py-0 text-white underline underline-offset-4 font-bold" aria-current="page">Vibe Grid</a></li>
+                    <li><a href="./index.html#features" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Features</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main id="main" class="flex-1">
+            <!-- HERO -->
+            <section class="relative text-center py-16 md:py-24 px-6 overflow-hidden" aria-labelledby="vibe-title">
+                <div class="absolute inset-0 bg-cover bg-center scale-105" style="background-image: url('../icons/HERO.png');" aria-hidden="true"></div>
+
+                <div class="relative z-10">
+                    <h1 id="vibe-title" class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white drop-shadow-lg">
+                        THE VIBE GRID
+                    </h1>
+                    <p class="text-lg sm:text-xl md:text-2xl font-bold text-white drop-shadow-md">
+                        Powered by FlipPlay API &mdash; browse, search, and save your favorites.
+                    </p>
+                </div>
+            </section>
+
+            <!-- CONTROLS -->
+            <section class="px-6 py-10" aria-label="Search and filter">
+                <div class="max-w-6xl mx-auto bg-white/75 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-lg border border-white/50">
+                    <!-- Category -->
+                    <div>
+                        <p id="tabs-label" class="font-semibold mb-2">Category</p>
+                        <div id="tabs" class="flex flex-wrap gap-3" role="group" aria-labelledby="tabs-label"></div>
+                    </div>
+
+                    <!-- Unified Search -->
+                    <div class="mt-6" role="search">
+                        <label for="search" class="block font-semibold mb-1">Unified Search</label>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input
+                                type="search"
+                                id="search"
+                                name="search"
+                                class="flex-1 border bg-[#fff7eb] border-black rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                placeholder="Type a title to search FlipPlay..."
+                                autocomplete="off"
+                                aria-controls="grid"
+                            >
+                            <button type="button" id="refresh-btn" class="bg-card text-white px-5 py-2 rounded-xl font-bold transition hover:brightness-110 cursor-pointer">
+                                Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Aura-Based Discovery -->
+                    <div class="mt-6">
+                        <p id="aura-label" class="font-semibold mb-2">Aura-Based Discovery (Genre Filter)</p>
+                        <div id="auras" class="flex flex-wrap gap-3" role="group" aria-labelledby="aura-label"></div>
+                        <p id="aura-hint" class="text-gray-700 text-sm mt-3"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOAST -->
+            <div id="toast" class="hidden fixed bottom-6 right-6 z-50 max-w-sm px-5 py-3 rounded-xl shadow-xl font-semibold text-white" role="status" aria-live="polite"></div>
+
+            <!-- GRID -->
+            <section class="px-6 pb-20" aria-labelledby="grid-title">
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+                        <h2 id="grid-title" class="text-2xl md:text-3xl font-bold text-gray-800">All Content</h2>
+                        <p id="status" class="text-gray-700 font-semibold" role="status" aria-live="polite"></p>
+                    </div>
+
+                    <!-- Error state -->
+                    <div id="error" class="hidden max-w-xl mx-auto bg-white/80 backdrop-blur-sm rounded-2xl text-center px-6 py-10 shadow-lg border border-red-300 mb-10" role="alert">
+                        <h3 class="text-2xl font-bold text-red-800 mb-2">Oops, something went wrong</h3>
+                        <p id="error-msg" class="text-lg text-gray-700 mb-6"></p>
+                        <button type="button" id="retry" class="inline-block bg-button text-white text-xl text-center w-[220px] py-3 rounded-[16px] font-bold transition hover:scale-105 hover:brightness-110 cursor-pointer">
+                            TRY AGAIN
+                        </button>
+                    </div>
+
+                    <!-- Empty state -->
+                    <div id="empty" class="hidden max-w-xl mx-auto bg-white/80 backdrop-blur-sm rounded-2xl text-center px-6 py-10 shadow-lg border border-white/50">
+                        <h3 class="text-2xl font-bold mb-2">No matches found</h3>
+                        <p class="text-lg text-gray-700">Try a different title, category, or aura.</p>
+                    </div>
+
+                    <!-- Grid -->
+                    <div id="grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" aria-busy="true"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-footer text-white">
+            <div class="max-w-7xl mx-auto px-6 py-8 text-center">
+                <p class="text-2xl font-bold mb-2">FLIPPLAY</p>
+                <p class="text-gray-400 mb-4">Your entertainment, all in one place.</p>
+                <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-400 mb-4" aria-label="Footer navigation">
+                    <a href="./index.html#home" class="hover:text-white hover:underline underline-offset-4">Home</a>
+                    <a href="./index.html#about" class="hover:text-white hover:underline underline-offset-4">About</a>
+                    <a href="./index.html#features" class="hover:text-white hover:underline underline-offset-4">Features</a>
+                    <a href="./index.html#content" class="hover:text-white hover:underline underline-offset-4">Categories</a>
+                </nav>
+                <p class="text-gray-500 text-sm">&copy; 2026 FlipPlay. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script src="./js/config.js"></script>
+        <script src="./js/api.js"></script>
+        <script src="./js/nav.js"></script>
+        <script>
+            const api = window.FlipPlayAPI;
+
+            const CATEGORIES = [
+                { id: 'all',    label: 'All',         match: () => true },
+                { id: 'anime',  label: 'Anime',       match: (m) => (m.type || '').toLowerCase() === 'anime' },
+                { id: 'drama',  label: 'Drama',       match: (m) => (m.type || '').toLowerCase() === 'drama' },
+                { id: 'manga',  label: 'Manga',       match: (m) => (m.type || '').toLowerCase() === 'manga' },
+                { id: 'novel',  label: 'Light Novel', match: (m) => ['light novel', 'novel'].includes((m.type || '').toLowerCase()) },
+            ];
+
+            const AURAS = [
+                { id: 'high-energy',  label: 'High Energy',  hint: 'Action, Adventure & Sports',
+                  genres: ['action', 'adventure', 'sports'] },
+                { id: 'melancholy',   label: 'Melancholy',   hint: 'Drama, Romance & Psychological',
+                  genres: ['drama', 'romance', 'psychological', 'psychology'] },
+                { id: 'cozy',         label: 'Cozy',         hint: 'Comedy & Slice of Life',
+                  genres: ['comedy', 'slice of life'] },
+                { id: 'otherworldly', label: 'Otherworldly', hint: 'Fantasy, Supernatural, Horror & Sci-Fi',
+                  genres: ['fantasy', 'supernatural', 'horror', 'sci-fi', 'science fiction', 'mystery'] },
+            ];
+
+            const state = {
+                category: 'all',
+                aura: null,
+                query: '',
+                items: [],
+                collectionIds: new Set(),
+                requestId: 0,
+            };
+
+            const $grid = document.getElementById('grid');
+            const $title = document.getElementById('grid-title');
+            const $status = document.getElementById('status');
+            const $error = document.getElementById('error');
+            const $errorMsg = document.getElementById('error-msg');
+            const $empty = document.getElementById('empty');
+            const $search = document.getElementById('search');
+            const $tabs = document.getElementById('tabs');
+            const $auras = document.getElementById('auras');
+            const $hint = document.getElementById('aura-hint');
+            const $retry = document.getElementById('retry');
+            const $refresh = document.getElementById('refresh-btn');
+            const $toast = document.getElementById('toast');
+
+            const BTN_BASE = 'text-white text-center px-5 py-2 rounded-[10px] font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95 cursor-pointer';
+            const BTN_ACTIVE = ' bg-button ring-4 ring-white shadow-lg';
+            const BTN_IDLE = ' bg-button opacity-70';
+
+            let toastTimer;
+            function showToast(msg, isError = false) {
+                clearTimeout(toastTimer);
+                $toast.textContent = msg;
+                $toast.className = `fixed bottom-6 right-6 z-50 max-w-sm px-5 py-3 rounded-xl shadow-xl font-semibold text-white ${isError ? 'bg-red-700' : 'bg-card'}`;
+                toastTimer = setTimeout(() => $toast.classList.add('hidden'), 3500);
+            }
+
+            function renderTabs() {
+                $tabs.innerHTML = CATEGORIES.map(c => {
+                    const active = state.category === c.id;
+                    return `<button type="button" data-category="${c.id}" class="${BTN_BASE}${active ? BTN_ACTIVE : BTN_IDLE}" aria-pressed="${active}">${api.esc(c.label)}</button>`;
+                }).join('');
+            }
+
+            function renderAuras() {
+                $auras.innerHTML = AURAS.map(a => {
+                    const active = state.aura === a.id;
+                    return `<button type="button" data-aura="${a.id}" class="${BTN_BASE}${active ? BTN_ACTIVE : BTN_IDLE}" aria-pressed="${active}">${api.esc(a.label)}</button>`;
+                }).join('');
+                const current = AURAS.find(a => a.id === state.aura);
+                $hint.textContent = current
+                    ? `Aura "${current.label}": ${current.hint}. Click it again to clear.`
+                    : 'Pick an aura to narrow down by genre.';
+            }
+
+            function skeletonHTML(n) {
+                return Array.from({ length: n }, () => `
+                <div class="vg-skeleton bg-white rounded-[20px] overflow-hidden w-full max-w-xs mx-auto shadow" aria-hidden="true">
+                    <div class="w-full h-72 bg-gray-200"></div>
+                    <div class="h-6 bg-gray-200 rounded mx-6 mt-5"></div>
+                    <div class="h-4 bg-gray-200 rounded mx-10 mt-3"></div>
+                    <div class="h-4 bg-gray-200 rounded mx-12 mt-3 mb-6"></div>
+                </div>`).join('');
+            }
+
+            function cardHTML(item) {
+                const imgSrc = item.thumbnail_url || '../icons/LOGO.png';
+                const inCollection = state.collectionIds.has(item.id);
+                const loggedIn = Boolean(api.getToken() && api.getUser());
+                const desc = item.description ? `<p class="text-sm text-gray-600 px-5 mt-2 clamp-2">${api.esc(item.description)}</p>` : '';
+                const actionBtn = loggedIn
+                    ? `<button type="button" data-collect-id="${item.id}" class="mt-4 mb-2 px-4 py-2 rounded-xl text-sm font-bold text-white transition cursor-pointer ${inCollection ? 'bg-red-600 hover:bg-red-700' : 'bg-card hover:brightness-110'}">
+                        ${inCollection ? 'Remove from Collection' : '+ Add to Collection'}
+                       </button>`
+                    : `<a href="./login.html" class="inline-block mt-4 mb-2 px-4 py-2 rounded-xl text-sm font-semibold text-card border border-card hover:bg-card hover:text-white transition">
+                        Login to Save
+                       </a>`;
+
+                return `
+                <article class="group bg-white rounded-[20px] overflow-hidden text-center w-full max-w-xs mx-auto shadow flex flex-col transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div class="overflow-hidden rounded-t-[20px] bg-gray-100">
+                        <img src="${api.esc(imgSrc)}"
+                             alt="Cover of ${api.esc(item.title)}"
+                             loading="lazy"
+                             onerror="this.onerror=null;this.src='../icons/LOGO.png';"
+                             class="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 clamp-2" title="${api.esc(item.title)}">${api.esc(item.title)}</h3>
+                            <p class="text-sm font-semibold text-header uppercase mt-1">${api.esc(item.type)} &middot; ${api.esc(item.genre)}</p>
+                            ${desc}
+                        </div>
+                        <div class="mt-auto">${actionBtn}</div>
+                    </div>
+                </article>`;
+            }
+
+            function getFiltered() {
+                const cat = CATEGORIES.find(c => c.id === state.category) || CATEGORIES[0];
+                const aura = AURAS.find(a => a.id === state.aura);
+                return state.items.filter(item => {
+                    const matchCat = cat.match(item);
+                    const matchQuery = !state.query ||
+                        (item.title || '').toLowerCase().includes(state.query) ||
+                        (item.genre || '').toLowerCase().includes(state.query);
+                    const matchAura = !aura || aura.genres.some(g => (item.genre || '').toLowerCase().includes(g));
+                    return matchCat && matchQuery && matchAura;
+                });
+            }
+
+            function renderGrid() {
+                const cat = CATEGORIES.find(c => c.id === state.category) || CATEGORIES[0];
+                $title.textContent = cat.id === 'all' ? 'All Content' : cat.label;
+                const list = getFiltered();
+                $grid.setAttribute('aria-busy', 'false');
+                $grid.innerHTML = list.map(cardHTML).join('');
+                $empty.classList.toggle('hidden', list.length > 0);
+                $status.textContent = `Showing ${list.length} of ${state.items.length} titles`;
+            }
+
+            async function loadCollection() {
+                const user = api.getUser();
+                if (!api.getToken() || !user) {
+                    state.collectionIds = new Set();
+                    return;
+                }
+                try {
+                    const res = await api.apiFetch(`/users/${user.id}/collection`);
+                    const items = (res && res.data) || [];
+                    state.collectionIds = new Set(items.map(m => m.id));
+                } catch {
+                    state.collectionIds = new Set();
+                }
+            }
+
+            async function loadData() {
+                const myReq = ++state.requestId;
+                $error.classList.add('hidden');
+                $empty.classList.add('hidden');
+                $status.textContent = 'Loading from FlipPlay API...';
+                $grid.setAttribute('aria-busy', 'true');
+                $grid.innerHTML = skeletonHTML(8);
+
+                try {
+                    const [mediaRes] = await Promise.all([
+                        api.apiFetch('/media?per_page=50', { skipAuth: true }),
+                        loadCollection(),
+                    ]);
+                    if (myReq !== state.requestId) return;
+                    state.items = (mediaRes && mediaRes.data) || [];
+                    renderGrid();
+                } catch (err) {
+                    if (myReq !== state.requestId) return;
+                    state.items = [];
+                    $grid.innerHTML = '';
+                    $grid.setAttribute('aria-busy', 'false');
+                    $status.textContent = '';
+                    $errorMsg.textContent = `Failed to load data. ${err.message}`;
+                    $error.classList.remove('hidden');
+                }
+            }
+
+            $tabs.addEventListener('click', (e) => {
+                const b = e.target.closest('button[data-category]');
+                if (!b || b.dataset.category === state.category) return;
+                state.category = b.dataset.category;
+                history.replaceState(null, '', `#${state.category}`);
+                renderTabs();
+                renderGrid();
+            });
+
+            $auras.addEventListener('click', (e) => {
+                const b = e.target.closest('button[data-aura]');
+                if (!b) return;
+                state.aura = state.aura === b.dataset.aura ? null : b.dataset.aura;
+                renderAuras();
+                renderGrid();
+            });
+
+            $search.addEventListener('input', () => {
+                state.query = $search.value.trim().toLowerCase();
+                renderGrid();
+            });
+
+            $grid.addEventListener('click', async (e) => {
+                const btn = e.target.closest('button[data-collect-id]');
+                if (!btn) return;
+                const mediaId = Number(btn.dataset.collectId);
+                const user = api.getUser();
+                if (!user || !api.getToken()) {
+                    showToast('Please login first to manage your collection.', true);
+                    return;
+                }
+
+                const isRemoving = state.collectionIds.has(mediaId);
+                api.setButtonLoading(btn, true, isRemoving ? 'Removing...' : 'Saving...');
+                try {
+                    if (isRemoving) {
+                        await api.apiFetch(`/users/${user.id}/collection/${mediaId}`, { method: 'DELETE' });
+                        state.collectionIds.delete(mediaId);
+                        showToast('Removed from your collection.');
+                    } else {
+                        await api.apiFetch(`/users/${user.id}/collection`, {
+                            method: 'POST',
+                            body: { media_id: mediaId },
+                        });
+                        state.collectionIds.add(mediaId);
+                        showToast('Added to your collection!');
+                    }
+                    renderGrid();
+                } catch (err) {
+                    showToast(err.message, true);
+                    api.setButtonLoading(btn, false);
+                }
+            });
+
+            $retry.addEventListener('click', loadData);
+            $refresh.addEventListener('click', loadData);
+            document.addEventListener('flipplay:auth-synced', () => {
+                loadCollection().then(renderGrid);
+            });
+
+            const initial = location.hash.slice(1);
+            if (CATEGORIES.some(c => c.id === initial)) state.category = initial;
+
+            renderTabs();
+            renderAuras();
+            loadData();
+        </script>
+    </body>
+</html>

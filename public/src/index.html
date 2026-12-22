@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="FlipPlay is a digital entertainment platform to watch anime and dramas, and read manga and light novels in one place.">
+        <title>FlipPlay</title>
+
+        <link rel="stylesheet" href="./output.css">
+        <style>
+            :root {
+                --bg-main: url(../icons/BACKGROUND.png);
+            }
+
+            body {
+                background-image: var(--bg-main);
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-attachment: scroll; /* gambar diam saat halaman di-scroll */
+            }
+        </style>
+    </head>
+    <body class="overflow-x-hidden bg-background">
+        <!-- SKIP LINK (aksesibilitas keyboard) -->
+        <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-white focus:text-black focus:px-4 focus:py-2">
+            Skip to main content
+        </a>
+
+        <!-- HEADER -->
+        <header class="bg-header text-text px-6 sticky top-0 z-50 shadow-md">
+            <nav class="flex items-center justify-between" aria-label="Main navigation">
+                <a href="#home">
+                    <img src="../icons/LOGO.png" alt="FlipPlay" class="w-20 h-20 transition-transform duration-300 hover:scale-110" />
+                </a>
+
+                <!-- Tombol menu (mobile) -->
+                <button type="button" id="menu-btn" class="md:hidden p-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-200" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+
+                <ul id="menu" class="hidden md:flex absolute md:static top-full left-0 w-full md:w-auto flex-col md:flex-row md:items-center gap-1 md:gap-8 bg-header md:bg-transparent px-6 py-4 md:p-0 shadow-md md:shadow-none">
+                    <li><a href="#home" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Home</a></li>
+                    <li><a href="#about" class="block py-2 md:py-0 transition-colors hover:text-blue-200">About</a></li>
+                    <li><a href="#content" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Content</a></li>
+                    <li><a href="./vibe-grid.html" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Vibe Grid</a></li>
+                    <li><a href="#features" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Features</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main id="main">
+
+            <!-- HERO -->
+            <section id="home" class="relative text-center py-24 md:py-40 px-6 overflow-hidden" aria-labelledby="hero-title">
+                <div class="absolute inset-0 bg-cover bg-center scale-105" style="background-image: url('../icons/HERO.png');" aria-hidden="true"></div>
+
+                <div class="relative z-10">
+                    <h1 id="hero-title" class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white drop-shadow-lg">
+                        "Your Entertainment, all in One Place"
+                    </h1>
+                    <p class="text-lg sm:text-xl md:text-2xl font-bold mb-4 text-white drop-shadow-md">
+                        Watch anime, read manga, enjoy light novels in one platform.
+                    </p>
+
+                    <!-- Aksi yang berpindah halaman/bagian memakai <a>, bukan <button> -->
+                    <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto my-6">
+                        <a id="hero-cta-btn" href="./register.html" class="bg-button text-white text-center px-3 py-2 rounded flex-1 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95 focus-visible:ring-2 focus-visible:ring-white">
+                            GET STARTED
+                        </a>
+
+                        <a href="./vibe-grid.html" class="bg-button text-white text-center px-3 py-2 rounded flex-1 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95 focus-visible:ring-2 focus-visible:ring-white">
+                            EXPLORE
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABOUT -->
+            <section id="about" class="px-6 py-10" aria-labelledby="about-title">
+                <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <figure class="flex justify-center">
+                        <img
+                            src="../icons/LOGO.png"
+                            alt="FlipPlay Logo"
+                            class="w-full max-w-xs md:max-w-md h-auto object-contain transition-transform duration-500 hover:scale-105 hover:-rotate-2"
+                        />
+                    </figure>
+
+                    <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-lg border border-white/50 transition duration-300 hover:shadow-2xl hover:-translate-y-1">
+                        <h2 id="about-title" class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
+                            About FlipPlay
+                        </h2>
+
+                        <p class="text-gray-700 text-base md:text-lg leading-relaxed">
+                            FlipPlay is a digital entertainment platform designed to bring
+                            your favorite anime, dramas, manga, and light novels together
+                            in one place. With a simple and modern experience, FlipPlay
+                            makes it easy to watch, read, and discover new stories anytime,
+                            anywhere.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FEATURES -->
+            <section id="features" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 px-6 py-10" aria-labelledby="features-title">
+                <!-- Heading section disembunyikan secara visual, tetap terbaca screen reader -->
+                <h2 id="features-title" class="sr-only">Features</h2>
+
+                <article class="group bg-white rounded-[20px] overflow-hidden text-center w-full max-w-xs mx-auto shadow transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div class="overflow-hidden rounded-t-[20px]">
+                        <img
+                            src="../icons/STREAMING.jpg"
+                            alt="Video Streaming"
+                            class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110"
+                        >
+                    </div>
+
+                    <h3 class="text-2xl md:text-3xl mt-5 font-bold">Video Streaming</h3>
+
+                    <p class="text-lg md:text-xl leading-relaxed px-8 py-6">
+                        Watch your favorite anime and dramas with an enjoyable streaming experience.
+                    </p>
+                </article>
+
+                <article class="group bg-white rounded-[20px] overflow-hidden text-center w-full max-w-xs mx-auto shadow transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div class="overflow-hidden rounded-t-[20px]">
+                        <img
+                            src="../icons/MANGA.jpg"
+                            alt="Reading"
+                            class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110"
+                        >
+                    </div>
+
+                    <h3 class="text-2xl md:text-3xl mt-5 font-bold">Digital Reading</h3>
+
+                    <p class="text-lg md:text-xl leading-relaxed px-8 py-6">
+                        Read manga and light novels anytime, anywhere, all in one place.
+                    </p>
+                </article>
+
+                <article class="group bg-white rounded-[20px] overflow-hidden text-center w-full max-w-xs mx-auto shadow transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div class="overflow-hidden rounded-t-[20px]">
+                        <img
+                            src="../icons/DISCOVER.jpg"
+                            alt="Discover"
+                            class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110"
+                        >
+                    </div>
+
+                    <h3 class="text-2xl md:text-3xl mt-5 font-bold">Discover New Stories</h3>
+
+                    <p class="text-lg md:text-xl leading-relaxed px-8 py-6">
+                        Explore new anime, dramas, manga, and light novels based on your interests.
+                    </p>
+                </article>
+
+                <article class="group bg-white rounded-[20px] overflow-hidden text-center w-full max-w-xs mx-auto shadow transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div class="overflow-hidden rounded-t-[20px]">
+                        <img
+                            src="../icons/ONE.jpg"
+                            alt="One Platform"
+                            class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110"
+                        >
+                    </div>
+
+                    <h3 class="text-2xl md:text-3xl mt-5 font-bold">One Unified Platform</h3>
+
+                    <p class="text-lg md:text-xl leading-relaxed px-8 py-6">
+                        Switch between watching and reading effortlessly without needing multiple platforms.
+                    </p>
+                </article>
+            </section>
+
+            <!-- EXPLORE CONTENT -->
+            <section id="content" class="relative text-center py-20 overflow-hidden" aria-labelledby="content-title">
+                <div class="absolute inset-0 bg-cover bg-center scale-105" style="background-image: url('../icons/EXPLORESECTION.png');" aria-hidden="true"></div>
+
+                <header class="relative z-10 px-6">
+                    <h2 id="content-title" class="text-3xl md:text-5xl font-bold mb-4 text-white drop-shadow-lg">
+                        EXPLORE OUR CONTENT
+                    </h2>
+                    <p class="text-lg md:text-2xl font-bold mb-4 text-white drop-shadow-md">
+                        Find something you love and explore a variety of entertainment from different categories.
+                    </p>
+                </header>
+
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 px-6 py-10 shadow">
+                    <!-- Anime -->
+                    <article class="group relative w-full max-w-xs h-[470px] mx-auto rounded-[20px] overflow-hidden shadow transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                        <!-- Gambar dekoratif: judul kartu sudah menjelaskan isinya -->
+                        <img src="../icons/VIDEO.jpg" alt=""
+                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-white/20 transition-colors duration-300 group-hover:bg-black/30" aria-hidden="true"></div>
+
+                        <div class="relative z-10 h-full flex flex-col justify-end items-center">
+                            <h3 class="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-[2px_2px_3px_rgba(0,0,0,0.8)]">ANIME</h3>
+                            <a href="./vibe-grid.html#anime" class="bg-button text-white text-xl text-center w-[220px] py-4 rounded-[20px] mb-8 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
+                                EXPLORE<span class="sr-only"> Anime</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Drama -->
+                    <article class="group relative w-full max-w-xs h-[470px] mx-auto rounded-[20px] overflow-hidden shadow transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                        <img src="../icons/DRAMA.jpg" alt=""
+                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-white/20 transition-colors duration-300 group-hover:bg-black/30" aria-hidden="true"></div>
+
+                        <div class="relative z-10 h-full flex flex-col justify-end items-center">
+                            <h3 class="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-[2px_2px_3px_rgba(0,0,0,0.8)]">DRAMA</h3>
+                            <a href="./vibe-grid.html#drama" class="bg-button text-white text-xl text-center w-[220px] py-4 rounded-[20px] mb-8 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
+                                EXPLORE<span class="sr-only"> Drama</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Light Novel -->
+                    <article class="group relative w-full max-w-xs h-[470px] mx-auto rounded-[20px] overflow-hidden shadow transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                        <img src="../icons/LN.jpg" alt=""
+                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-white/20 transition-colors duration-300 group-hover:bg-black/30" aria-hidden="true"></div>
+
+                        <div class="relative z-10 h-full flex flex-col justify-end items-center">
+                            <h3 class="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-[2px_2px_3px_rgba(0,0,0,0.8)]">LIGHT NOVEL</h3>
+                            <a href="./vibe-grid.html#novel" class="bg-button text-white text-xl text-center w-[220px] py-4 rounded-[20px] mb-8 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
+                                EXPLORE<span class="sr-only"> Light Novel</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Manga -->
+                    <article class="group relative w-full max-w-xs h-[470px] mx-auto rounded-[20px] overflow-hidden shadow transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                        <img src="../icons/COVERMANGA.jpg" alt=""
+                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-white/20 transition-colors duration-300 group-hover:bg-black/30" aria-hidden="true"></div>
+
+                        <div class="relative z-10 h-full flex flex-col justify-end items-center">
+                            <h3 class="text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-[2px_2px_3px_rgba(0,0,0,0.8)]">MANGA</h3>
+                            <a href="./vibe-grid.html#manga" class="bg-button text-white text-xl text-center w-[220px] py-4 rounded-[20px] mb-8 font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
+                                EXPLORE<span class="sr-only"> Manga</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- LATEST FROM FLIPPLAY API -->
+            <section id="latest" class="px-6 py-12" aria-labelledby="latest-title">
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h2 id="latest-title" class="text-2xl md:text-3xl font-bold text-gray-800">Latest on FlipPlay</h2>
+                            <p class="text-gray-700">Freshly published directly from the FlipPlay API.</p>
+                        </div>
+                        <a href="./vibe-grid.html" class="bg-button text-white px-5 py-2.5 rounded-xl font-bold transition hover:brightness-110 hover:shadow-md">
+                            VIEW ALL &rarr;
+                        </a>
+                    </div>
+                    <div id="latest-error" class="hidden bg-red-100 border border-red-400 text-red-800 rounded-xl p-4 text-sm font-semibold mb-4" role="alert"></div>
+                    <div id="latest-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <p class="text-gray-600 col-span-full">Loading latest content...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WHY CHOOSE -->
+            <section class="px-6 py-5" aria-labelledby="why-title">
+                <div class="max-w-6xl mx-auto my-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                    <div class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-lg border border-white/50">
+                        <h2 id="why-title" class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
+                            WHY CHOOSE FLIPPLAY??
+                        </h2>
+
+                        <p class="text-gray-700 text-base md:text-lg leading-relaxed">
+                            FlipPlay is designed to make your entertainment experience simpler, more convenient, and more enjoyable.
+                        </p>
+
+                        <!-- Daftar keunggulan -->
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 py-6 rounded">
+                            <li class="bg-background rounded p-5 min-h-32 flex items-center justify-center text-center break-words font-bold transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:bg-white">
+                                Everything in One Place
+                            </li>
+                            <li class="bg-background rounded p-5 min-h-32 flex items-center justify-center text-center break-words font-bold transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:bg-white">
+                                Simple &amp; Easy to Use
+                            </li>
+                            <li class="bg-background rounded p-5 min-h-32 flex items-center justify-center text-center break-words font-bold transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:bg-white">
+                                Discover more
+                            </li>
+                            <li class="bg-background rounded p-5 min-h-32 flex items-center justify-center text-center break-words font-bold transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:bg-white">
+                                Entertainment Anywhere
+                            </li>
+                        </ul>
+                    </div>
+
+                    <figure class="flex justify-center">
+                        <img
+                            src="../icons/WHY HARUS INI.png"
+                            alt="Denji"
+                            class="w-full max-w-md h-auto object-contain rounded-[15px] shadow-2xl transition-transform duration-500 hover:scale-105 hover:rotate-1"
+                        />
+                    </figure>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section id = "cta" class="flex px-6 pt-5 pb-20 justify-center items-center" aria-labelledby="cta-title">
+                <div class="bg-white/70 rounded-2xl text-center px-6 md:px-10 py-10 shadow transition duration-300 hover:shadow-2xl w-full max-w-2xl">
+                    <h2 id="cta-title" class="font-bold text-2xl md:text-4xl">
+                        Ready to Enter the World of Entertainment?
+                    </h2>
+
+                    <p id="cta-desc" class="text-lg mt-2 mb-6">
+                        Join FlipPlay and enjoy your favorite stories anytime, anywhere
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a id="cta-primary-btn" href="./register.html" class="inline-block bg-button text-white text-xl text-center px-8 py-4 rounded-[20px] font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
+                            CREATE ACCOUNT
+                        </a>
+                        <a id="cta-secondary-btn" href="./login.html" class="inline-block bg-card text-white text-xl text-center px-8 py-4 rounded-[20px] font-bold transition duration-300 hover:scale-105 hover:brightness-110 hover:shadow-lg active:scale-95">
+                            LOGIN
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-footer text-white">
+            <div class="max-w-7xl mx-auto px-6 py-8 text-center">
+                <p class="text-2xl font-bold mb-2">FLIPPLAY</p>
+
+                <p class="text-gray-400 mb-4">Your entertainment, all in one place.</p>
+
+                <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-400 mb-4" aria-label="Footer navigation">
+                    <a href="#home" class="transition-colors hover:text-white hover:underline underline-offset-4">Home</a>
+                    <a href="#about" class="transition-colors hover:text-white hover:underline underline-offset-4">About</a>
+                    <a href="#features" class="transition-colors hover:text-white hover:underline underline-offset-4">Features</a>
+                    <a href="#content" class="transition-colors hover:text-white hover:underline underline-offset-4">Categories</a>
+                    <a href="./vibe-grid.html" class="transition-colors hover:text-white hover:underline underline-offset-4">Vibe Grid</a>
+                </nav>
+
+                <p class="text-gray-500 text-sm"><small class="text-sm">&copy; 2026 FlipPlay. All rights reserved.</small></p>
+            </div>
+        </footer>
+
+        <script src="./js/config.js"></script>
+        <script src="./js/api.js"></script>
+        <script src="./js/nav.js"></script>
+        <script>
+            function syncHomeCta() {
+                const api = window.FlipPlayAPI;
+                const loggedIn = Boolean(api.getToken() && api.getUser());
+                const heroBtn = document.getElementById('hero-cta-btn');
+                const ctaPrimary = document.getElementById('cta-primary-btn');
+                const ctaSecondary = document.getElementById('cta-secondary-btn');
+
+                if (heroBtn) {
+                    heroBtn.href = loggedIn ? './dashboard.html' : './register.html';
+                    heroBtn.textContent = loggedIn ? 'DASHBOARD' : 'GET STARTED';
+                }
+                if (ctaPrimary) {
+                    ctaPrimary.href = loggedIn ? './dashboard.html' : './register.html';
+                    ctaPrimary.textContent = loggedIn ? 'GO TO DASHBOARD' : 'CREATE ACCOUNT';
+                }
+                if (ctaSecondary) {
+                    ctaSecondary.href = loggedIn ? './vibe-grid.html' : './login.html';
+                    ctaSecondary.textContent = loggedIn ? 'EXPLORE CONTENT' : 'LOGIN';
+                }
+            }
+
+            syncHomeCta();
+            document.addEventListener('flipplay:auth-synced', syncHomeCta);
+
+            (async function loadLatest() {
+                const api = window.FlipPlayAPI;
+                const grid = document.getElementById('latest-grid');
+                const errBox = document.getElementById('latest-error');
+                try {
+                    const res = await api.apiFetch('/media?per_page=4', { skipAuth: true });
+                    const items = (res && res.data) || [];
+                    if (!items.length) {
+                        grid.innerHTML = '<p class="text-gray-700 col-span-full bg-white/70 rounded-xl p-6 text-center">No media published yet.</p>';
+                        return;
+                    }
+                    grid.innerHTML = items.map(item => `
+                        <article class="group bg-white rounded-[20px] overflow-hidden text-center shadow transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                            <div class="overflow-hidden bg-gray-100">
+                                <img src="${api.esc(item.thumbnail_url || '../icons/LOGO.png')}"
+                                     alt="Cover of ${api.esc(item.title)}"
+                                     onerror="this.onerror=null;this.src='../icons/LOGO.png';"
+                                     class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110">
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-bold text-gray-800 truncate" title="${api.esc(item.title)}">${api.esc(item.title)}</h3>
+                                <p class="text-sm font-semibold text-card uppercase mt-1">${api.esc(item.type)} &middot; ${api.esc(item.genre)}</p>
+                            </div>
+                        </article>
+                    `).join('');
+                } catch (err) {
+                    grid.innerHTML = '';
+                    errBox.textContent = err.message;
+                    errBox.classList.remove('hidden');
+                }
+            })();
+        </script>
+    </body>
+</html>

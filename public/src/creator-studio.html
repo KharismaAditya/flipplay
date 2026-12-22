@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="FlipPlay Creator Studio: upload and manage your content and covers.">
+        <title>Creator Studio | FlipPlay</title>
+        <link rel="stylesheet" href="./output.css">
+        <style>
+            :root { --bg-main: url(../icons/BACKGROUND.png); }
+            body {
+                background-image: var(--bg-main);
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-attachment: scroll;
+            }
+            @keyframes vg-pulse { 50% { opacity: .45; } }
+            .vg-skeleton { animation: vg-pulse 1.4s cubic-bezier(.4, 0, .6, 1) infinite; }
+            @media (prefers-reduced-motion: reduce) { .vg-skeleton { animation: none; } }
+        </style>
+    </head>
+    <body data-page="creator-studio" class="overflow-x-hidden bg-background min-h-screen flex flex-col">
+        <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-white focus:text-black focus:px-4 focus:py-2">
+            Skip to main content
+        </a>
+
+        <!-- HEADER -->
+        <header class="bg-header text-white px-6 sticky top-0 z-50 shadow-md">
+            <nav class="flex items-center justify-between" aria-label="Main navigation">
+                <a href="./index.html#home">
+                    <img src="../icons/LOGO.png" alt="FlipPlay" class="w-20 h-20 transition-transform duration-300 hover:scale-110" />
+                </a>
+
+                <button type="button" id="menu-btn" class="md:hidden p-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-200" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+
+                <ul id="menu" class="hidden md:flex absolute md:static top-full left-0 w-full md:w-auto flex-col md:flex-row md:items-center gap-1 md:gap-8 bg-header md:bg-transparent px-6 py-4 md:p-0 shadow-md md:shadow-none">
+                    <li><a href="./index.html#home" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Home</a></li>
+                    <li><a href="./index.html#about" class="block py-2 md:py-0 transition-colors hover:text-blue-200">About</a></li>
+                    <li><a href="./vibe-grid.html" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Vibe Grid</a></li>
+                    <li><a href="./index.html#features" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Features</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main id="main" class="flex-1 px-6 py-10">
+            <div class="max-w-7xl mx-auto">
+
+                <!-- ACCESS GUARD (shown when unauthenticated or role != creator) -->
+                <section id="access-denied" class="hidden max-w-xl mx-auto bg-white/85 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-red-300 text-center my-12" role="alert">
+                    <h1 id="denied-title" class="text-3xl font-bold text-red-800 mb-3">Access Restricted</h1>
+                    <p id="denied-msg" class="text-gray-700 text-lg mb-6"></p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="./login.html" id="denied-login" class="bg-button text-white px-6 py-3 rounded-xl font-bold transition hover:brightness-110">
+                            Go to Login
+                        </a>
+                        <a href="./vibe-grid.html" class="bg-card text-white px-6 py-3 rounded-xl font-bold transition hover:brightness-110">
+                            Back to Vibe Grid
+                        </a>
+                    </div>
+                </section>
+
+                <!-- VERIFYING STATE -->
+                <section id="verifying" class="max-w-xl mx-auto bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg text-center my-12">
+                    <p class="text-lg font-semibold text-gray-700">Verifying Creator Studio access...</p>
+                </section>
+
+                <!-- STUDIO WORKSPACE (only visible to verified creators) -->
+                <section id="studio-app" class="hidden space-y-10">
+                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-lg border border-white/60 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Creator Studio</h1>
+                            <p id="creator-greeting" class="text-gray-600 mt-1">Publish new anime, drama, manga, or light novels with cover uploads.</p>
+                        </div>
+                        <a href="./vibe-grid.html" class="bg-card text-white px-5 py-2.5 rounded-xl font-bold transition hover:brightness-110">
+                            View Main Grid &rarr;
+                        </a>
+                    </div>
+
+                    <!-- Global status / error alerts -->
+                    <div id="studio-error" class="hidden p-4 rounded-xl bg-red-100 border border-red-400 text-red-800 font-semibold" role="alert"></div>
+                    <div id="studio-success" class="hidden p-4 rounded-xl bg-green-100 border border-green-400 text-green-800 font-semibold" role="status"></div>
+
+                    <!-- CREATE / EDIT FORM (uses FormData) -->
+                    <div class="bg-white/85 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-xl border border-white/60">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 id="form-heading" class="text-2xl font-bold text-gray-800">Add New Content</h2>
+                            <button type="button" id="cancel-edit-btn" class="hidden px-4 py-2 rounded-xl bg-gray-200 text-gray-800 font-semibold hover:bg-gray-300 cursor-pointer">
+                                Cancel Edit
+                            </button>
+                        </div>
+
+                        <form id="media-form" class="grid grid-cols-1 md:grid-cols-2 gap-5" enctype="multipart/form-data" novalidate>
+                            <input type="hidden" id="media-id" value="">
+
+                            <div>
+                                <label for="title" class="block font-semibold mb-1 text-gray-800">Title *</label>
+                                <input type="text" id="title" name="title"
+                                    class="w-full border bg-[#fff7eb] border-black rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    placeholder="e.g. Solo Leveling" required>
+                                <p data-field-error="title" class="hidden text-red-700 text-sm mt-1 font-medium"></p>
+                            </div>
+
+                            <div>
+                                <label for="type" class="block font-semibold mb-1 text-gray-800">Type *</label>
+                                <select id="type" name="type"
+                                    class="w-full border bg-[#fff7eb] border-black rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                                    <option value="Anime">Anime</option>
+                                    <option value="Drama">Drama</option>
+                                    <option value="Manga">Manga</option>
+                                    <option value="Light Novel">Light Novel</option>
+                                </select>
+                                <p data-field-error="type" class="hidden text-red-700 text-sm mt-1 font-medium"></p>
+                            </div>
+
+                            <div>
+                                <label for="genre" class="block font-semibold mb-1 text-gray-800">Genre *</label>
+                                <input type="text" id="genre" name="genre"
+                                    class="w-full border bg-[#fff7eb] border-black rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    placeholder="e.g. Action, Fantasy" required>
+                                <p data-field-error="genre" class="hidden text-red-700 text-sm mt-1 font-medium"></p>
+                            </div>
+
+                            <div>
+                                <label for="thumbnail" class="block font-semibold mb-1 text-gray-800">Cover / Thumbnail Image (JPG, PNG, WEBP, max 2MB)</label>
+                                <input type="file" id="thumbnail" name="thumbnail" accept="image/jpeg,image/png,image/webp"
+                                    class="w-full border bg-[#fff7eb] border-black rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <p data-field-error="thumbnail" class="hidden text-red-700 text-sm mt-1 font-medium"></p>
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label for="description" class="block font-semibold mb-1 text-gray-800">Description</label>
+                                <textarea id="description" name="description" rows="3"
+                                    class="w-full border bg-[#fff7eb] border-black rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    placeholder="Short synopsis of your content..."></textarea>
+                                <p data-field-error="description" class="hidden text-red-700 text-sm mt-1 font-medium"></p>
+                            </div>
+
+                            <!-- Preview -->
+                            <div id="preview-wrapper" class="hidden md:col-span-2 flex items-center gap-4 p-3 rounded-xl bg-background/80 border border-black/10">
+                                <img id="thumbnail-preview" src="" alt="Cover preview" class="w-20 h-28 object-cover rounded-lg shadow">
+                                <div class="text-sm text-gray-700">
+                                    <p class="font-bold text-gray-800">Cover Preview</p>
+                                    <p id="preview-meta">Selected image ready to upload via FormData.</p>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-2 flex flex-wrap gap-3">
+                                <button type="submit" id="save-btn"
+                                    class="bg-button text-white px-8 py-3 rounded-[16px] text-lg font-bold transition duration-300 hover:scale-[1.02] hover:brightness-110 hover:shadow-lg active:scale-95 cursor-pointer">
+                                    PUBLISH CONTENT
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- CREATOR'S CONTENT LIST -->
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <h2 class="text-2xl font-bold text-gray-800">My Published Content</h2>
+                            <div class="flex items-center gap-3">
+                                <span id="list-status" class="text-gray-700 font-semibold"></span>
+                                <button type="button" id="reload-btn" class="bg-card text-white px-4 py-2 rounded-xl font-bold text-sm hover:brightness-110 cursor-pointer">
+                                    Refresh
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="studio-empty" class="hidden bg-white/80 backdrop-blur-sm rounded-2xl p-8 text-center shadow">
+                            <h3 class="text-xl font-bold text-gray-800 mb-1">No content yet</h3>
+                            <p class="text-gray-600">Use the form above to upload your first FlipPlay title and cover image.</p>
+                        </div>
+
+                        <div id="studio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-footer text-white">
+            <div class="max-w-7xl mx-auto px-6 py-6 text-center">
+                <p class="text-xl font-bold mb-1">FLIPPLAY</p>
+                <p class="text-gray-400 text-sm">&copy; 2026 FlipPlay. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script src="./js/config.js"></script>
+        <script src="./js/api.js"></script>
+        <script src="./js/nav.js"></script>
+        <script>
+            const api = window.FlipPlayAPI;
+
+            const $verifying = document.getElementById('verifying');
+            const $denied = document.getElementById('access-denied');
+            const $deniedTitle = document.getElementById('denied-title');
+            const $deniedMsg = document.getElementById('denied-msg');
+            const $deniedLogin = document.getElementById('denied-login');
+            const $app = document.getElementById('studio-app');
+            const $greeting = document.getElementById('creator-greeting');
+
+            const $err = document.getElementById('studio-error');
+            const $ok = document.getElementById('studio-success');
+            const $form = document.getElementById('media-form');
+            const $formHeading = document.getElementById('form-heading');
+            const $mediaId = document.getElementById('media-id');
+            const $cancelEdit = document.getElementById('cancel-edit-btn');
+            const $saveBtn = document.getElementById('save-btn');
+            const $thumbInput = document.getElementById('thumbnail');
+            const $previewWrap = document.getElementById('preview-wrapper');
+            const $previewImg = document.getElementById('thumbnail-preview');
+            const $previewMeta = document.getElementById('preview-meta');
+
+            const $grid = document.getElementById('studio-grid');
+            const $empty = document.getElementById('studio-empty');
+            const $status = document.getElementById('list-status');
+            const $reloadBtn = document.getElementById('reload-btn');
+
+            let studioItems = [];
+
+            function showError(msg) {
+                $ok.classList.add('hidden');
+                $err.textContent = msg;
+                $err.classList.remove('hidden');
+                $err.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            function showSuccess(msg) {
+                $err.classList.add('hidden');
+                $ok.textContent = msg;
+                $ok.classList.remove('hidden');
+            }
+
+            function showDenied(title, message, showLoginBtn = true) {
+                $verifying.classList.add('hidden');
+                $app.classList.add('hidden');
+                $deniedTitle.textContent = title;
+                $deniedMsg.textContent = message;
+                $deniedLogin.classList.toggle('hidden', !showLoginBtn);
+                $denied.classList.remove('hidden');
+            }
+
+            function resetForm() {
+                $form.reset();
+                $mediaId.value = '';
+                $formHeading.textContent = 'Add New Content';
+                $saveBtn.textContent = 'PUBLISH CONTENT';
+                $saveBtn.dataset.originalText = 'PUBLISH CONTENT';
+                $cancelEdit.classList.add('hidden');
+                $previewWrap.classList.add('hidden');
+                $previewImg.src = '';
+                api.showFieldErrors($form, {});
+            }
+
+            function startEdit(item) {
+                $mediaId.value = item.id;
+                $form.title.value = item.title || '';
+                $form.type.value = item.type || 'Anime';
+                $form.genre.value = item.genre || '';
+                $form.description.value = item.description || '';
+                $thumbInput.value = '';
+
+                if (item.thumbnail_url) {
+                    $previewImg.src = item.thumbnail_url;
+                    $previewMeta.textContent = 'Current cover image (upload a new file to replace).';
+                    $previewWrap.classList.remove('hidden');
+                } else {
+                    $previewWrap.classList.add('hidden');
+                }
+
+                $formHeading.textContent = `Edit Content #${item.id}`;
+                $saveBtn.textContent = 'SAVE CHANGES';
+                $saveBtn.dataset.originalText = 'SAVE CHANGES';
+                $cancelEdit.classList.remove('hidden');
+                api.showFieldErrors($form, {});
+                $form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            $thumbInput.addEventListener('change', () => {
+                const file = $thumbInput.files && $thumbInput.files[0];
+                if (!file) {
+                    if (!$mediaId.value) $previewWrap.classList.add('hidden');
+                    return;
+                }
+                const url = URL.createObjectURL(file);
+                $previewImg.src = url;
+                $previewMeta.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+                $previewWrap.classList.remove('hidden');
+            });
+
+            $cancelEdit.addEventListener('click', resetForm);
+
+            function skeletonHTML(n) {
+                return Array.from({ length: n }, () => `
+                    <div class="vg-skeleton bg-white rounded-[20px] overflow-hidden shadow">
+                        <div class="h-52 bg-gray-200"></div>
+                        <div class="p-4 space-y-3">
+                            <div class="h-5 bg-gray-200 rounded w-3/4"></div>
+                            <div class="h-4 bg-gray-200 rounded w-1/2"></div>
+                        </div>
+                    </div>`).join('');
+            }
+
+            function renderList() {
+                $empty.classList.toggle('hidden', studioItems.length > 0);
+                $status.textContent = `${studioItems.length} item${studioItems.length === 1 ? '' : 's'}`;
+                $grid.innerHTML = studioItems.map(item => `
+                    <article class="bg-white rounded-[20px] overflow-hidden shadow flex flex-col">
+                        <div class="bg-gray-100 h-56 overflow-hidden">
+                            <img src="${api.esc(item.thumbnail_url || '../icons/LOGO.png')}"
+                                 alt="Cover of ${api.esc(item.title)}"
+                                 onerror="this.onerror=null;this.src='../icons/LOGO.png';"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">${api.esc(item.title)}</h3>
+                                <p class="text-sm font-semibold text-header uppercase mt-1">${api.esc(item.type)} &middot; ${api.esc(item.genre)}</p>
+                                ${item.description ? `<p class="text-sm text-gray-600 mt-2">${api.esc(item.description)}</p>` : ''}
+                                ${item.thumbnail_url
+                                    ? `<a href="${api.esc(item.thumbnail_url)}" target="_blank" rel="noopener" class="inline-block text-xs text-card underline mt-2 break-all">Open cover URL &nearr;</a>`
+                                    : `<p class="text-xs text-gray-500 mt-2 italic">No cover uploaded yet.</p>`}
+                            </div>
+
+                            <div class="mt-4 pt-4 border-t border-gray-200 space-y-2">
+                                <div class="flex gap-2">
+                                    <button type="button" data-edit="${item.id}" class="flex-1 bg-card text-white py-2 rounded-xl text-sm font-bold hover:brightness-110 cursor-pointer">
+                                        Edit
+                                    </button>
+                                    <button type="button" data-delete="${item.id}" class="flex-1 bg-red-600 text-white py-2 rounded-xl text-sm font-bold hover:bg-red-700 cursor-pointer">
+                                        Delete
+                                    </button>
+                                </div>
+                                <label class="block text-center text-xs font-semibold text-card border border-dashed border-card rounded-xl py-2 cursor-pointer hover:bg-card/5 transition">
+                                    Upload New Cover
+                                    <input type="file" data-upload-thumb="${item.id}" accept="image/jpeg,image/png,image/webp" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            async function loadStudioMedia() {
+                $err.classList.add('hidden');
+                $status.textContent = 'Loading...';
+                $grid.innerHTML = skeletonHTML(3);
+                try {
+                    const res = await api.apiFetch('/creator-studio/media');
+                    studioItems = (res && res.data) || [];
+                    renderList();
+                } catch (err) {
+                    $grid.innerHTML = '';
+                    $status.textContent = '';
+                    if (err.status === 401) {
+                        showDenied('Session Expired', 'Please login again to access Creator Studio.');
+                    } else if (err.status === 403) {
+                        showDenied('403 Forbidden', err.message, false);
+                    } else {
+                        showError(err.message);
+                    }
+                }
+            }
+
+            $form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                $err.classList.add('hidden');
+                $ok.classList.add('hidden');
+                api.showFieldErrors($form, {});
+
+                const id = $mediaId.value;
+                const formData = new FormData();
+                formData.append('title', $form.title.value.trim());
+                formData.append('type', $form.type.value);
+                formData.append('genre', $form.genre.value.trim());
+                formData.append('description', $form.description.value.trim());
+                if ($thumbInput.files && $thumbInput.files[0]) {
+                    formData.append('thumbnail', $thumbInput.files[0]);
+                }
+
+                // Use POST + _method=PATCH for multipart FormData update in Laravel
+                const endpoint = id ? `/creator-studio/media/${id}` : '/creator-studio/media';
+                if (id) formData.append('_method', 'PATCH');
+
+                api.setButtonLoading($saveBtn, true, id ? 'Saving...' : 'Publishing...');
+                try {
+                    const res = await api.apiFetch(endpoint, {
+                        method: 'POST',
+                        body: formData,
+                    });
+                    const saved = res && (res.data || res);
+                    showSuccess(id
+                        ? `Updated "${saved.title}" successfully!`
+                        : `Published "${saved.title}" successfully! It now appears on the main page.`);
+                    resetForm();
+                    await loadStudioMedia();
+                } catch (err) {
+                    api.showFieldErrors($form, err.errors);
+                    showError(err.message);
+                } finally {
+                    api.setButtonLoading($saveBtn, false);
+                }
+            });
+
+            $grid.addEventListener('click', async (e) => {
+                const editBtn = e.target.closest('button[data-edit]');
+                if (editBtn) {
+                    const item = studioItems.find(m => m.id === Number(editBtn.dataset.edit));
+                    if (item) startEdit(item);
+                    return;
+                }
+
+                const delBtn = e.target.closest('button[data-delete]');
+                if (delBtn) {
+                    const id = Number(delBtn.dataset.delete);
+                    const item = studioItems.find(m => m.id === id);
+                    if (!confirm(`Delete "${item ? item.title : 'this item'}" from FlipPlay?`)) return;
+
+                    api.setButtonLoading(delBtn, true, 'Deleting...');
+                    try {
+                        await api.apiFetch(`/creator-studio/media/${id}`, { method: 'DELETE' });
+                        showSuccess('Content deleted from Creator Studio.');
+                        await loadStudioMedia();
+                    } catch (err) {
+                        showError(err.message);
+                        api.setButtonLoading(delBtn, false);
+                    }
+                }
+            });
+
+            $grid.addEventListener('change', async (e) => {
+                const input = e.target.closest('input[data-upload-thumb]');
+                if (!input || !input.files || !input.files[0]) return;
+
+                const id = Number(input.dataset.uploadThumb);
+                const fd = new FormData();
+                fd.append('thumbnail', input.files[0]);
+
+                $status.textContent = 'Uploading cover...';
+                try {
+                    const res = await api.apiFetch(`/creator-studio/media/${id}/thumbnail`, {
+                        method: 'POST',
+                        body: fd,
+                    });
+                    showSuccess((res && res.message) || 'Cover thumbnail uploaded successfully!');
+                    await loadStudioMedia();
+                } catch (err) {
+                    showError(err.message);
+                    $status.textContent = `${studioItems.length} item${studioItems.length === 1 ? '' : 's'}`;
+                } finally {
+                    input.value = '';
+                }
+            });
+
+            $reloadBtn.addEventListener('click', loadStudioMedia);
+
+            // Guard initialization
+            (async function init() {
+                if (!api.getToken()) {
+                    showDenied('Login Required', 'You must be logged in with a creator account to access Creator Studio.');
+                    return;
+                }
+
+                const user = await api.syncUser();
+                window.FlipPlayNav.renderAuthNav();
+
+                if (!user) {
+                    showDenied('Session Expired', 'Your token is invalid or has been revoked. Please login again.');
+                    return;
+                }
+
+                if (!api.isCreator(user)) {
+                    showDenied(
+                        '403 Forbidden — Creator Role Required',
+                        `You are logged in as "${user.name}" (${user.role}). Only accounts with the "creator" role can access Creator Studio.`,
+                        false
+                    );
+                    return;
+                }
+
+                $verifying.classList.add('hidden');
+                $greeting.textContent = `Welcome, ${user.name}! Upload new content and covers directly to FlipPlay API.`;
+                $app.classList.remove('hidden');
+                await loadStudioMedia();
+            })();
+        </script>
+    </body>
+</html>
