@@ -1,57 +1,51 @@
-# FlipPlay (Laravel 13 API + Frontend)
+# FlipPlay
 
-FlipPlay is a full-stack web app served from a single **Laravel 13** project (`flipplay-api`). It pairs a **JWT-authenticated REST API** (`/api/*`) with static **HTML + Tailwind CSS** pages in `flipplay-api/public/src/`, including role-based access control (`user` vs `creator`), personal media collections, and **Creator Studio** with thumbnail uploads.
+Full-stack web app built with **Laravel 13**, combining a **JWT-authenticated REST API** (`/api/*`) and static **HTML + Tailwind CSS** pages served from `public/src/`. Includes role-based access control (`user` vs `creator`), personal media collections, and **Creator Studio** with thumbnail uploads.
 
-## Project Structure
+## Structure
 
 ```text
-demo/
-├── flipplay-api/                        # Laravel 13 app (API + static frontend)
-│   ├── app/Http/Controllers/
-│   │   ├── AuthController.php           # register, login, logout, me
-│   │   ├── MediaController.php          # public media index & show
-│   │   ├── UserController.php           # users & personal media collection
-│   │   └── CreatorStudioController.php  # creator-only CRUD & thumbnail upload
-│   ├── database/seeders/
-│   │   └── DatabaseSeeder.php           # demo user/creator, 5 users, 15 media
-│   ├── public/
-│   │   ├── icons/                       # images & logo assets (png/jpg/webp)
-│   │   └── src/
-│   │       ├── index.html               # /
-│   │       ├── vibe-grid.html           # /catalog (/vibe-grid redirects 301)
-│   │       ├── login.html               # /login
-│   │       ├── register.html            # /register
-│   │       ├── dashboard.html           # /dashboard
-│   │       ├── creator-studio.html      # /creator-studio
-│   │       ├── main.css / output.css    # Tailwind CSS source & compiled output
-│   │       └── js/
-│   │           ├── config.js            # API_BASE_URL: '/api' (same-origin)
-│   │           ├── api.js               # JWT fetch wrapper & auth storage
-│   │           ├── nav.js               # role-aware navbar & logout handler
-│   │           └── media-modal.js       # media detail modal
-│   ├── routes/
-│   │   ├── api.php                      # REST API routes
-│   │   └── web.php                      # HTML page routes & /sitemap.xml
-│   ├── tests/Feature/
-│   │   └── FlipPlayApiTest.php          # API feature tests
-│   ├── Dockerfile                       # PHP 8.4 CLI image
-│   └── .env.example
-├── postman/
-│   └── FlipPlay_API.postman_collection.json
-├── API_DOCUMENTATION.md                 # full API endpoint reference
-└── README.md
+flipplay-api/
+├── app/Http/Controllers/
+│   ├── AuthController.php           # register, login, logout, me
+│   ├── MediaController.php          # public media index & show
+│   ├── UserController.php           # users & personal media collection
+│   └── CreatorStudioController.php  # creator-only CRUD & thumbnail upload
+├── database/seeders/
+│   └── DatabaseSeeder.php           # demo user/creator, 5 users, 15 media
+├── public/
+│   ├── icons/                       # images & logo assets (png/jpg/webp)
+│   └── src/
+│       ├── index.html               # /
+│       ├── vibe-grid.html           # /catalog (/vibe-grid redirects 301)
+│       ├── login.html               # /login
+│       ├── register.html            # /register
+│       ├── dashboard.html           # /dashboard
+│       ├── creator-studio.html      # /creator-studio
+│       ├── main.css / output.css    # Tailwind CSS source & compiled output
+│       └── js/
+│           ├── config.js            # API_BASE_URL: '/api' (same-origin)
+│           ├── api.js               # JWT fetch wrapper & auth storage
+│           ├── nav.js               # role-aware navbar & logout handler
+│           └── media-modal.js       # media detail modal
+├── routes/
+│   ├── api.php                      # REST API routes
+│   └── web.php                      # HTML page routes & /sitemap.xml
+├── tests/Feature/
+│   └── FlipPlayApiTest.php          # API feature tests
+├── Dockerfile                       # PHP 8.4 CLI image
+└── .env.example
 ```
 
 ## Prerequisites
 
 - PHP 8.3+ & Composer
 - SQLite (default in `.env.example`), or MySQL / PostgreSQL if configured
-- Docker (optional, for containerized run)
+- Docker (optional)
 
 ## Quick Start
 
 ```bash
-cd flipplay-api
 composer install
 cp .env.example .env
 php artisan key:generate
@@ -60,9 +54,9 @@ php artisan storage:link
 php artisan serve
 ```
 
-> On Windows PowerShell, use `copy .env.example .env` instead of `cp`.
+> On Windows PowerShell, use `copy .env.example .env`.
 
-App runs at `http://localhost:8000` (API at `http://localhost:8000/api`). Because the frontend is served from `flipplay-api/public/`, `public/src/js/config.js` already uses same-origin `API_BASE_URL: '/api'`.
+App runs at `http://localhost:8000` (API at `http://localhost:8000/api`). `public/src/js/config.js` uses same-origin `API_BASE_URL: '/api'`.
 
 ### Pages
 
@@ -99,22 +93,18 @@ App runs at `http://localhost:8000` (API at `http://localhost:8000/api`). Becaus
 | `apiResource` | `/api/creator-studio/media` | `jwt.auth` + `role:creator` | Creator CRUD |
 | `POST` | `/api/creator-studio/media/{media}/thumbnail` | `jwt.auth` + `role:creator` | Upload cover image |
 
-Full endpoint details and examples: [API_DOCUMENTATION.md](./API_DOCUMENTATION.md).  
-Postman collection: [postman/FlipPlay_API.postman_collection.json](./postman/FlipPlay_API.postman_collection.json) (`base_url` defaults to `http://localhost:8000/api`).
-
 ## Tests
 
 ```bash
-cd flipplay-api
 php artisan test
 ```
 
 ## Docker / Deployment
 
-`flipplay-api/Dockerfile` builds on `php:8.4-cli`, links storage, runs `php artisan migrate --force`, and serves on `0.0.0.0:${PORT:-8000}`.
+`Dockerfile` uses `php:8.4-cli`, links storage, runs `php artisan migrate --force`, and serves on `0.0.0.0:${PORT:-8000}`.
 
 ```bash
-docker build -t flipplay-api ./flipplay-api
+docker build -t flipplay-api .
 docker run -p 8000:8000 -e APP_KEY=base64:... -e APP_URL=http://localhost:8000 flipplay-api
 ```
 
