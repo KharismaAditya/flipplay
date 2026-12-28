@@ -31,6 +31,7 @@ class FlipPlayApiTest extends TestCase
             'name' => 'Adit',
             'email' => 'adit@flipplay.test',
             'password' => 'password123',
+            'role' => 'creator',
         ]);
 
         $register->assertCreated()

@@ -18,18 +18,17 @@ class AuthController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email',
             'password' => 'required|string|min:8',
-            'role' => 'sometimes|in:user,creator',
         ], [
             'name.required' => 'Nama harus diisi',
             'email.required' => 'Email harus diisi',
             'email.unique' => 'Email sudah terdaftar',
             'password.min' => 'Password minimal 8 karakter',
-            'role.in' => 'Role hanya boleh user atau creator',
         ]);
 
+        // Public signup always assigns 'user'; creator accounts require owner approval.
         $user = User::create([
             ...$data,
-            'role' => $data['role'] ?? 'user',
+            'role' => 'user',
         ]);
 
         return response()->json([

@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Create a FlipPlay account to save favorite anime, dramas, manga, and light novels, or join as a creator to publish new titles.">
+        <meta name="description" content="Create a FlipPlay user account to save favorite anime, dramas, manga, and light novels to your personal collection.">
         <meta name="robots" content="noindex, follow">
         <link rel="canonical" href="http://localhost:8000/register">
         <title>Create Account | FlipPlay</title>
@@ -50,7 +50,7 @@
             <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 md:p-10 shadow-xl border border-white/60 w-full max-w-md">
                 <div class="text-center mb-8">
                     <h1 class="text-3xl font-bold text-gray-800 mb-2">Join FlipPlay</h1>
-                    <p class="text-gray-600">Create your account to explore content or publish in Creator Studio.</p>
+                    <p class="text-gray-600">Create a user account to explore content and build your personal collection.</p>
                 </div>
 
                 <!-- Alert messages -->
@@ -101,19 +101,6 @@
                         <p data-field-error="password" class="hidden text-red-700 text-sm mt-1 font-medium"></p>
                     </div>
 
-                    <div>
-                        <label for="role" class="block font-semibold mb-1 text-gray-800">Account Role</label>
-                        <select
-                            id="role"
-                            name="role"
-                            class="w-full border bg-[#fff7eb] border-black rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                            <option value="user" selected>User (Explore &amp; Collect)</option>
-                            <option value="creator">Creator (Access Creator Studio)</option>
-                        </select>
-                        <p data-field-error="role" class="hidden text-red-700 text-sm mt-1 font-medium"></p>
-                    </div>
-
                     <button
                         type="submit"
                         id="submit-btn"
@@ -123,7 +110,16 @@
                     </button>
                 </form>
 
-                <p class="text-center text-gray-700 text-sm mt-6">
+                <div class="mt-6 p-4 rounded-xl bg-[#fff7eb] border border-card text-sm text-gray-700 text-center">
+                    <p class="font-bold text-gray-800 mb-1">Want a Creator Account?</p>
+                    <p>
+                        Creator accounts require approval from the website owner.
+                        Contact us at
+                        <a href="mailto:yenderruaditya@gmail.com" class="font-bold text-card underline hover:text-header">yenderruaditya@gmail.com</a>.
+                    </p>
+                </div>
+
+                <p class="text-center text-gray-700 text-sm mt-5">
                     Already have an account?
                     <a href="/login" class="font-bold text-card underline hover:text-header">Login here</a>
                 </p>
@@ -170,7 +166,6 @@
                     name: form.name.value.trim(),
                     email: form.email.value.trim(),
                     password: form.password.value,
-                    role: form.role.value,
                 };
 
                 api.setButtonLoading(submitBtn, true, 'Creating account...');

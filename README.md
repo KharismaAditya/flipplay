@@ -12,8 +12,9 @@
   </p>
 
   <p>
-    <a href="#-fitur-utama">Fitur</a> •
-    <a href="#-quick-start">Quick Start</a> •
+    <a href="#-deskripsi-proyek">Deskripsi</a> •
+    <a href="#-instalasi-konfigurasi--menjalankan-proyek">Instalasi</a> •
+    <a href="#-fitur--cara-penggunaan">Fitur</a> •
     <a href="#-halaman">Halaman</a> •
     <a href="#-api-overview">API</a> •
     <a href="#-docker--deployment">Docker</a>
@@ -22,27 +23,44 @@
 
 ---
 
-FlipPlay menggabungkan **REST API berautentikasi JWT** (`/api/*`) dan frontend statis **HTML + Tailwind CSS** (`public/src/`) dalam satu project **Laravel 13**.
+## 📌 Deskripsi Proyek
 
-## ✨ Fitur Utama
+**FlipPlay** adalah platform katalog dan koleksi media full-stack (anime, drama, manga, dan light novel) yang menggabungkan **REST API berautentikasi JWT** (`/api/*`) dengan frontend statis **HTML + Tailwind CSS** (`public/src/`) dalam satu proyek **Laravel 13**.
 
-- **Autentikasi JWT** — Register, login, logout (revoke token), dan profil user aktif (`/api/me`).
-- **Role-Based Access Control** — Akses terpisah antara `user` dan `creator` via middleware `jwt.auth` & `role:creator`.
-- **Katalog Media Publik** — Daftar dan detail media dengan modal preview.
-- **Koleksi Pribadi** — User dapat menambah, melihat, dan menghapus media dari koleksinya.
-- **Creator Studio** — CRUD media khusus role `creator` lengkap dengan upload thumbnail.
-- **Same-Origin Frontend** — Semua halaman disajikan langsung dari `public/src/` dengan `API_BASE_URL: '/api'`.
+Pengguna biasa (`user`) dapat menjelajahi katalog dan menyimpan media ke koleksi pribadi, sedangkan `creator` dapat mengelola serta mengunggah thumbnail konten melalui **Creator Studio**.
 
-## 🚀 Quick Start
+## 🚀 Instalasi, Konfigurasi & Menjalankan Proyek
 
 **Prasyarat:** PHP `8.3+`, Composer, dan SQLite (default di `.env.example`, bisa diganti MySQL/PostgreSQL).
+
+### 1. Instalasi
 
 ```bash
 composer install
 cp .env.example .env      # Windows PowerShell: copy .env.example .env
 php artisan key:generate
+```
+
+### 2. Konfigurasi (`.env`)
+
+Sesuaikan variabel berikut pada file `.env` bila diperlukan:
+
+| Variabel | Default / Keterangan |
+| --- | --- |
+| `APP_URL` | URL aplikasi, default `http://localhost:8000` |
+| `DB_CONNECTION` | Default `sqlite` (pastikan file `database/database.sqlite` ada atau gunakan MySQL/PostgreSQL) |
+| `CORS_ALLOWED_ORIGINS` | Opsional, atur jika API diakses dari origin berbeda |
+
+### 3. Database & Storage
+
+```bash
 php artisan migrate --seed
 php artisan storage:link
+```
+
+### 4. Menjalankan Proyek
+
+```bash
 php artisan serve
 ```
 
@@ -57,6 +75,18 @@ Buka **`http://localhost:8000`** (API base URL: `http://localhost:8000/api`).
 
 > `DatabaseSeeder` juga membuat **5 user acak**, **15 media** milik demo creator, dan mengisi koleksi tiap user acak dengan **1–4 media**.
 
+## ✨ Fitur & Cara Penggunaan
+
+| Fitur | Cara Penggunaan |
+| --- | --- |
+| **Registrasi & Login (JWT)** | Klik tombol **Sign Up** di header untuk mendaftar (otomatis menjadi role `user`). Untuk meminta akun `creator`, hubungi `yenderruaditya@gmail.com` karena perlu persetujuan pemilik web. Gunakan tombol **Login** (atau `/login`) untuk masuk dan mendapatkan token JWT. |
+| **Role-Based Access Control** | Setelah login, navbar otomatis menyesuaikan menu sesuai role (`user` / `creator`). Akses ke endpoint dan halaman Creator Studio dilindungi middleware `jwt.auth` & `role:creator`. |
+| **Katalog Media Publik** | Buka menu **Catalog** (`/catalog`) tanpa perlu login untuk melihat seluruh daftar media, memfilter tampilan, dan klik kartu media untuk membuka modal preview detail. |
+| **Koleksi Pribadi (`user`)** | Setelah login, klik **Dashboard** (`/dashboard`) untuk melihat koleksi pribadi. Tambahkan media dari katalog/detail modal dan hapus media dari koleksi langsung melalui tombol yang tersedia (API: `/api/users/{user}/collection`). |
+| **Creator Studio (`creator`)** | Login dengan akun `creator` lalu buka **Creator Studio** (`/creator-studio`) untuk membuat, mengedit, menghapus media milik sendiri, serta mengunggah gambar thumbnail/cover (`POST /api/creator-studio/media/{media}/thumbnail`). |
+| **Logout (Revoke Token)** | Klik tombol **Logout** di header untuk mencabut token JWT aktif dan kembali ke halaman `/login`. |
+| **Same-Origin Frontend** | Semua halaman disajikan langsung dari `public/src/` dengan `API_BASE_URL: '/api'` sehingga tidak perlu menjalankan server frontend terpisah. |
+
 ## 🗺️ Halaman
 
 | URL | File | Deskripsi |
@@ -64,7 +94,7 @@ Buka **`http://localhost:8000`** (API base URL: `http://localhost:8000/api`).
 | `/` | `public/src/index.html` | Landing page |
 | `/catalog` | `public/src/vibe-grid.html` | Katalog media publik (`/vibe-grid` → 301 ke `/catalog`) |
 | `/login` | `public/src/login.html` | Login & penyimpanan token JWT |
-| `/register` | `public/src/register.html` | Registrasi akun (`user` / `creator`) |
+| `/register` | `public/src/register.html` | Registrasi akun `user` (akun `creator` via kontak pemilik web) |
 | `/dashboard` | `public/src/dashboard.html` | Dashboard & koleksi pribadi user |
 | `/creator-studio` | `public/src/creator-studio.html` | Kelola media & upload thumbnail (khusus `creator`) |
 | `/sitemap.xml` | `routes/web.php` | Sitemap dinamis (`/` & `/catalog`) |
@@ -73,7 +103,7 @@ Buka **`http://localhost:8000`** (API base URL: `http://localhost:8000/api`).
 
 | Method | Endpoint | Auth | Keterangan |
 | :---: | --- | :---: | --- |
-| `POST` | `/api/register` | Public | Daftar akun `user` atau `creator` |
+| `POST` | `/api/register` | Public | Daftar akun (otomatis role `user`) |
 | `POST` | `/api/login` | Public | Login & dapatkan JWT token |
 | `GET` | `/api/media`, `/api/media/{media}` | Public | List & detail media |
 | `POST` | `/api/logout` | `jwt.auth` | Revoke token |
