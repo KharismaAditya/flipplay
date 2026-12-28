@@ -86,12 +86,14 @@
             const loginCls = currentPage === 'login' ? 'bg-white text-header' : 'border border-white/60 text-white hover:bg-white hover:text-header';
             const registerCls = currentPage === 'register' ? 'bg-button text-white underline underline-offset-4' : 'bg-button text-white hover:brightness-110 hover:scale-105';
 
-            addItem(
-                `<a href="/login" class="block text-center px-4 py-2 rounded-lg font-semibold transition-colors ${loginCls}">Login</a>`
-            );
-            addItem(
-                `<a href="/register" class="block text-center px-4 py-2 rounded-lg font-bold shadow-md transition duration-300 ${registerCls}">Sign Up</a>`
-            );
+            const group = document.createElement('li');
+            group.setAttribute('data-auth-nav', 'true');
+            group.className = 'flex flex-col md:flex-row gap-2';
+            group.innerHTML = `
+                <a href="/login" class="block text-center px-4 py-2 rounded-lg font-semibold transition-colors ${loginCls}">Login</a>
+                <a href="/register" class="block text-center px-4 py-2 rounded-lg font-bold shadow-md transition duration-300 ${registerCls}">Sign Up</a>
+            `;
+            menu.appendChild(group);
         }
     }
 
