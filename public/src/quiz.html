@@ -68,7 +68,7 @@
                 </section>
 
                 <!-- QUIZ APP -->
-                <section id="quiz-app" class="hidden space-y-6">
+                <section id="quiz-app" class="hidden flex flex-col gap-6">
                     <!-- Banner & Score -->
                     <div class="bg-white/85 backdrop-blur-sm rounded-2xl p-6 shadow-xl border border-white/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <div>
@@ -86,7 +86,7 @@
                     <div id="quiz-error" class="hidden p-4 rounded-xl bg-red-100 border border-red-400 text-red-800 font-semibold" role="alert"></div>
 
                     <!-- Question Card (no cover media) -->
-                    <div class="bg-white/85 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-xl border border-white/60 space-y-6">
+                    <div class="bg-white/85 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-xl border border-white/60 flex flex-col gap-6">
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <h2 class="text-xl font-bold text-gray-800">Sinopsis</h2>
                             <button type="button" id="new-question-btn" class="bg-button text-white px-5 py-2.5 rounded-xl font-bold transition hover:brightness-110 hover:shadow-md cursor-pointer">
@@ -96,7 +96,7 @@
 
                         <p id="quiz-empty" class="text-gray-600">Klik "Ambil Soal Baru" untuk mulai kuis.</p>
 
-                        <div id="question-box" class="hidden space-y-5">
+                        <div id="question-box" class="hidden flex flex-col gap-5">
                             <blockquote id="quiz-synopsis" class="text-lg text-gray-800 leading-relaxed bg-white/70 border border-gray-200 rounded-xl p-5"></blockquote>
 
                             <div>
