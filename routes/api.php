@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CreatorStudioController;
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\QuizController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,6 +26,16 @@ Route::middleware('jwt.auth')->group(function () {
     Route::get('/users/{user}/collection', [UserController::class, 'collection']);
     Route::post('/users/{user}/collection', [UserController::class, 'addToCollection']);
     Route::delete('/users/{user}/collection/{media}', [UserController::class, 'removeFromCollection']);
+
+    // Quiz: hanya member (user) dan creator
+    Route::prefix('quiz')
+        ->name('quiz.')
+        ->middleware('role:user,creator')
+        ->group(function () {
+            Route::post('/questions', [QuizController::class, 'createQuestion']);
+            Route::post('/questions/{question}/answer', [QuizController::class, 'answer']);
+            Route::get('/score', [QuizController::class, 'score']);
+        });
 
     // Creator Studio: hanya role creator
     Route::prefix('creator-studio')

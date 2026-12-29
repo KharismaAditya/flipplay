@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Play the FlipPlay media synopsis quiz and test your knowledge.">
+        <meta name="robots" content="noindex, nofollow">
+        <title>Quiz | FlipPlay</title>
+        <link rel="stylesheet" href="/src/output.css">
+        <style>
+            :root { --bg-main: url(/icons/background.webp); }
+            body {
+                background-image: var(--bg-main);
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-attachment: scroll;
+            }
+        </style>
+    </head>
+    <body data-page="quiz" class="overflow-x-hidden bg-background min-h-screen flex flex-col">
+        <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[60] focus:bg-white focus:text-black focus:px-4 focus:py-2">
+            Skip to main content
+        </a>
+
+        <!-- HEADER -->
+        <header class="bg-header text-white px-6 sticky top-0 z-50 shadow-md">
+            <nav class="flex items-center justify-between" aria-label="Main navigation">
+                <a href="/#home">
+                    <img src="/icons/logo.webp" alt="FlipPlay — Back to Home" width="80" height="57" decoding="async" class="w-20 h-auto transition-transform duration-300 hover:scale-110" />
+                </a>
+
+                <button type="button" id="menu-btn" class="md:hidden p-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-200" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+
+                <ul id="menu" class="hidden md:flex absolute md:static top-full left-0 w-full md:w-auto flex-col md:flex-row md:items-center gap-1 md:gap-8 bg-header md:bg-transparent px-6 py-4 md:p-0 shadow-md md:shadow-none">
+                    <li><a href="/#home" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Home</a></li>
+                    <li><a href="/#about" class="block py-2 md:py-0 transition-colors hover:text-blue-200">About</a></li>
+                    <li><a href="/catalog" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Catalog</a></li>
+                    <li><a href="/#features" class="block py-2 md:py-0 transition-colors hover:text-blue-200">Features</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main id="main" class="flex-1 px-6 py-10">
+            <div class="max-w-3xl mx-auto">
+
+                <!-- VERIFYING STATE -->
+                <section id="verifying" class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg text-center my-12">
+                    <p class="text-lg font-semibold text-gray-700">Loading quiz...</p>
+                </section>
+
+                <!-- UNAUTHENTICATED / FORBIDDEN GUARD -->
+                <section id="access-denied" class="hidden bg-white/85 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-red-300 text-center my-12" role="alert">
+                    <h1 id="denied-title" class="text-3xl font-bold text-red-800 mb-3">Login Required</h1>
+                    <p id="denied-msg" class="text-gray-700 text-lg mb-6">Please login as a member or creator to play the quiz.</p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="/login" class="bg-button text-white px-6 py-3 rounded-xl font-bold transition hover:brightness-110">
+                            Go to Login
+                        </a>
+                        <a href="/register" class="bg-card text-white px-6 py-3 rounded-xl font-bold transition hover:brightness-110">
+                            Create Account
+                        </a>
+                    </div>
+                </section>
+
+                <!-- QUIZ APP -->
+                <section id="quiz-app" class="hidden space-y-6">
+                    <!-- Banner & Score -->
+                    <div class="bg-white/85 backdrop-blur-sm rounded-2xl p-6 shadow-xl border border-white/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <h1 class="text-3xl font-bold text-gray-800">Tebak Judul Media</h1>
+                            <p class="text-gray-600">Baca sinopsisnya dan pilih judul media yang benar.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="bg-card text-white px-5 py-2.5 rounded-xl font-bold shadow">
+                                Skor: <span id="quiz-score">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Error Alert -->
+                    <div id="quiz-error" class="hidden p-4 rounded-xl bg-red-100 border border-red-400 text-red-800 font-semibold" role="alert"></div>
+
+                    <!-- Question Card (no cover media) -->
+                    <div class="bg-white/85 backdrop-blur-sm rounded-2xl p-6 md:p-8 shadow-xl border border-white/60 space-y-6">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <h2 class="text-xl font-bold text-gray-800">Sinopsis</h2>
+                            <button type="button" id="new-question-btn" class="bg-button text-white px-5 py-2.5 rounded-xl font-bold transition hover:brightness-110 hover:shadow-md cursor-pointer">
+                                Ambil Soal Baru
+                            </button>
+                        </div>
+
+                        <p id="quiz-empty" class="text-gray-600">Klik "Ambil Soal Baru" untuk mulai kuis.</p>
+
+                        <div id="question-box" class="hidden space-y-5">
+                            <blockquote id="quiz-synopsis" class="text-lg text-gray-800 leading-relaxed bg-white/70 border border-gray-200 rounded-xl p-5"></blockquote>
+
+                            <div>
+                                <p class="text-sm font-semibold text-gray-700 mb-3">Pilih 1 judul:</p>
+                                <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                            </div>
+
+                            <div id="quiz-result" class="hidden p-4 rounded-xl font-semibold" role="status"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="bg-header text-white text-center py-6 mt-auto">
+            <p class="text-sm opacity-90">&copy; 2026 FlipPlay. All rights reserved.</p>
+        </footer>
+
+        <script src="/src/js/config.js"></script>
+        <script src="/src/js/api.js"></script>
+        <script src="/src/js/nav.js"></script>
+        <script>
+            const api = window.FlipPlayAPI;
+
+            const $verifying = document.getElementById('verifying');
+            const $denied = document.getElementById('access-denied');
+            const $deniedTitle = document.getElementById('denied-title');
+            const $deniedMsg = document.getElementById('denied-msg');
+            const $app = document.getElementById('quiz-app');
+            const $score = document.getElementById('quiz-score');
+            const $error = document.getElementById('quiz-error');
+            const $newBtn = document.getElementById('new-question-btn');
+            const $empty = document.getElementById('quiz-empty');
+            const $questionBox = document.getElementById('question-box');
+            const $synopsis = document.getElementById('quiz-synopsis');
+            const $options = document.getElementById('quiz-options');
+            const $result = document.getElementById('quiz-result');
+
+            let currentQuestionId = null;
+            let submitting = false;
+
+            function showDenied(title, msg) {
+                $verifying.classList.add('hidden');
+                $app.classList.add('hidden');
+                $deniedTitle.textContent = title;
+                $deniedMsg.textContent = msg;
+                $denied.classList.remove('hidden');
+            }
+
+            function showError(msg) {
+                $error.textContent = msg;
+                $error.classList.remove('hidden');
+            }
+
+            function clearError() {
+                $error.textContent = '';
+                $error.classList.add('hidden');
+            }
+
+            async function loadScore() {
+                const res = await api.apiFetch('/quiz/score');
+                if (res && res.data && typeof res.data.score === 'number') {
+                    $score.textContent = String(res.data.score);
+                }
+            }
+
+            function disableOptions(selectedId, result) {
+                $options.querySelectorAll('button[data-media-id]').forEach((btn) => {
+                    const id = Number(btn.dataset.mediaId);
+                    btn.disabled = true;
+                    btn.classList.remove('hover:bg-card', 'hover:text-white', 'cursor-pointer');
+                    btn.classList.add('cursor-not-allowed');
+
+                    if (id === result.correct_media_id) {
+                        btn.className = 'w-full text-left px-4 py-3 rounded-xl font-bold border border-green-600 bg-green-100 text-green-800 cursor-not-allowed';
+                    } else if (id === selectedId && !result.is_correct) {
+                        btn.className = 'w-full text-left px-4 py-3 rounded-xl font-bold border border-red-600 bg-red-100 text-red-800 cursor-not-allowed';
+                    } else {
+                        btn.className = 'w-full text-left px-4 py-3 rounded-xl font-semibold border border-gray-300 bg-white/60 text-gray-500 opacity-70 cursor-not-allowed';
+                    }
+                });
+            }
+
+            async function submitAnswer(mediaId) {
+                if (!currentQuestionId || submitting) return;
+                submitting = true;
+                clearError();
+
+                try {
+                    const res = await api.apiFetch(`/quiz/questions/${currentQuestionId}/answer`, {
+                        method: 'POST',
+                        body: { media_id: mediaId },
+                    });
+                    const data = res && res.data;
+                    if (!data) return;
+
+                    disableOptions(mediaId, data);
+
+                    $result.classList.remove('hidden', 'bg-green-100', 'border-green-400', 'text-green-800', 'bg-red-100', 'border-red-400', 'text-red-800', 'border');
+                    if (data.is_correct) {
+                        $result.classList.add('bg-green-100', 'border', 'border-green-400', 'text-green-800');
+                        $result.textContent = `Benar! Judul yang tepat adalah "${data.correct_title}".`;
+                    } else {
+                        $result.classList.add('bg-red-100', 'border', 'border-red-400', 'text-red-800');
+                        $result.textContent = `Salah. Judul yang benar adalah "${data.correct_title}".`;
+                    }
+
+                    await loadScore();
+                } catch (err) {
+                    if (err.status === 401) {
+                        api.clearAuth();
+                        showDenied('Session Expired', 'Your token is invalid or has been revoked. Please login again.');
+                        return;
+                    }
+                    showError(err.message || 'Gagal mengirim jawaban.');
+                } finally {
+                    submitting = false;
+                }
+            }
+
+            async function fetchQuestion() {
+                clearError();
+                api.setButtonLoading($newBtn, true, 'Mengambil...');
+
+                try {
+                    const res = await api.apiFetch('/quiz/questions', { method: 'POST' });
+                    const data = res && res.data;
+                    if (!data) return;
+
+                    currentQuestionId = data.question_id;
+                    $empty.classList.add('hidden');
+                    $result.classList.add('hidden');
+                    $result.textContent = '';
+
+                    $synopsis.textContent = data.synopsis;
+                    $options.innerHTML = '';
+
+                    (data.options || []).forEach((opt) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.dataset.mediaId = String(opt.id);
+                        btn.className = 'w-full text-left px-4 py-3 rounded-xl font-semibold border border-gray-300 bg-white text-gray-800 transition hover:bg-card hover:text-white cursor-pointer';
+                        btn.textContent = opt.title;
+                        btn.addEventListener('click', () => submitAnswer(opt.id));
+                        $options.appendChild(btn);
+                    });
+
+                    $questionBox.classList.remove('hidden');
+                } catch (err) {
+                    if (err.status === 401) {
+                        api.clearAuth();
+                        showDenied('Session Expired', 'Your token is invalid or has been revoked. Please login again.');
+                        return;
+                    }
+                    showError(err.message || 'Gagal mengambil soal.');
+                } finally {
+                    api.setButtonLoading($newBtn, false);
+                }
+            }
+
+            $newBtn.addEventListener('click', fetchQuestion);
+
+            (async function init() {
+                if (!api.getToken()) {
+                    showDenied('Login Required', 'Please login as a member or creator to play the quiz.');
+                    return;
+                }
+
+                const user = await api.syncUser();
+                window.FlipPlayNav.renderAuthNav();
+
+                if (!user) {
+                    showDenied('Session Expired', 'Your token is invalid or has been revoked. Please login again.');
+                    return;
+                }
+
+                if (user.role !== 'user' && user.role !== 'creator') {
+                    showDenied('Access Denied', 'Quiz hanya dapat diakses oleh member dan creator.');
+                    return;
+                }
+
+                $verifying.classList.add('hidden');
+                $app.classList.remove('hidden');
+
+                try {
+                    await loadScore();
+                } catch (err) {
+                    showError(err.message || 'Gagal memuat skor.');
+                }
+            })();
+        </script>
+    </body>
+</html>

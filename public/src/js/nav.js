@@ -62,6 +62,11 @@
                 `<a href="/dashboard" class="block py-2 md:py-0 transition-colors hover:text-white ${dashCls}">Dashboard</a>`
             );
 
+            const quizCls = currentPage === 'quiz' ? 'text-white underline underline-offset-4 font-bold' : 'text-white/95 font-semibold';
+            addItem(
+                `<a href="/quiz" class="block py-2 md:py-0 transition-colors hover:text-white ${quizCls}">Quiz</a>`
+            );
+
             if (api.isCreator(user)) {
                 const activeCls = currentPage === 'creator-studio' ? 'text-white underline underline-offset-4 font-bold' : 'text-yellow-100 font-semibold';
                 addItem(

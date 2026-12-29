@@ -14,6 +14,7 @@ Route::redirect('/vibe-grid', '/catalog', 301);
 Route::get('/login', fn () => $serveHtml('login.html'))->name('login');
 Route::get('/register', fn () => $serveHtml('register.html'))->name('register');
 Route::get('/dashboard', fn () => $serveHtml('dashboard.html'))->name('dashboard');
+Route::get('/quiz', fn () => $serveHtml('quiz.html'))->name('quiz');
 Route::get('/creator-studio', fn () => $serveHtml('creator-studio.html'))->name('creator-studio');
 
 Route::get('/sitemap.xml', function () {
